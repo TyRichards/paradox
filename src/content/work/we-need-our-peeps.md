@@ -1,6 +1,6 @@
 ---
 title: We Need Our Peeps
-published: false
+published: true
 types:
   - print
 client: Cross Timbers Community Church

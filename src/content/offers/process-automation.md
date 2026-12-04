@@ -8,6 +8,5 @@ bullets:
   - I fix them when they break
 ctaLabel: Start automating
 featured: true
-featuredLabel: Main offer
 order: 2
 ---

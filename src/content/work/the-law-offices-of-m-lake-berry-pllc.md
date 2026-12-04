@@ -1,6 +1,6 @@
 ---
 title: "The Law Offices of M. Lake Berry, PLLC."
-published: false
+published: true
 summary: Law Firm Landing Page
 types:
   - web

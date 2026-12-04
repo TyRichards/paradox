@@ -1,6 +1,6 @@
 ---
 title: Frame The TV
-published: false
+published: true
 summary: Website Header Redesign
 types:
   - web

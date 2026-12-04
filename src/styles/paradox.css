@@ -6,6 +6,7 @@
   --paper: #ffffff;
   --mist: #f0f7f5;
   --accent: #3d7e68;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
 
   --light-100: var(--paper);
   --light-200: var(--mist);
@@ -15,34 +16,68 @@
   --brand-text: var(--paper);
 
   --primary-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --display-font-weight: var(--primary-bold);
-  --h1-font-weight: var(--primary-bold);
-  --h2-font-weight: var(--primary-bold);
-  --h3-font-weight: var(--primary-bold);
-  --h4-font-weight: var(--primary-bold);
 
   --text-main-min: 17;
   --text-main-max: 19;
   --text-large-min: 19;
   --text-large-max: 24;
+  --h1-min: 40;
+  --h1-max: 72;
+  --h2-min: 32;
+  --h2-max: 56;
 
-  --max-width-main: 56rem;
+  --site-margin-min: 20;
+  --site-margin-max: 64;
+  --max-width-main: 76rem;
 }
 
-/* Color themes */
-:root,
-.theme-light {
+/* Color themes: light by default, dark follows the system. */
+:root {
+  color-scheme: light dark;
+
   --text: var(--ink);
   --text-2: color-mix(in lab, currentcolor 65%, transparent);
   --border: color-mix(in lab, var(--ink) 14%, transparent);
   --heading-accent: var(--accent);
 
   --button-background: var(--accent);
+  --button-border: var(--accent);
   --button-text: var(--paper);
   --button-background-hover: var(--ink);
+  --button-border-hover: var(--ink);
   --button-text-hover: var(--paper);
 
   --link-border-hover: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #5fd3ad;
+
+    --background: #000000;
+    --background-2: #111111;
+    --background-3: #1c1c1c;
+    --text: #ffffff;
+    --text-2: color-mix(in lab, currentcolor 65%, transparent);
+    --border: color-mix(in lab, #ffffff 20%, transparent);
+    --heading-accent: var(--text);
+
+    --button-background: #ffffff;
+    --button-border: #ffffff;
+    --button-text: #000000;
+    --button-background-hover: color-mix(in lab, #ffffff 80%, #000000);
+    --button-border-hover: var(--button-background-hover);
+    --button-text-hover: #000000;
+
+    --button-2-background: transparent;
+    --button-2-border: var(--border);
+    --button-2-text: #ffffff;
+    --button-2-background-hover: #ffffff;
+    --button-2-border-hover: #ffffff;
+    --button-2-text-hover: #000000;
+
+    --link-border-hover: #ffffff;
+  }
 }
 
 :focus-visible {

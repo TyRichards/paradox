@@ -1,6 +1,6 @@
 ---
 title: "Chris & Lolly"
-published: false
+published: true
 summary: "Brand & Single-Page Artist Website"
 types:
   - brand

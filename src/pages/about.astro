@@ -1,6 +1,16 @@
 ---
-import MarkdownPage from '@/components/MarkdownPage.astro';
-import { site } from '@/lib/site';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Letter from '@/components/content/Letter.astro';
+import { getPage } from '@/lib/content';
+
+const page = await getPage('about');
+const { Content } = await render(page);
+const { title, description, heading } = page.data;
 ---
 
-<MarkdownPage id="about" cta={site.navCta} />
+<BaseLayout title={title} description={description}>
+  <Letter heading={heading ?? title} portraitTop paddingTop="small">
+    <Content />
+  </Letter>
+</BaseLayout>

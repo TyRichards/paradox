@@ -1,6 +1,6 @@
 ---
 title: Success Solutions
-published: false
+published: true
 summary: Checklist Dashboard - Web App Design
 types:
   - app

@@ -1,6 +1,6 @@
 ---
 title: Lambert Auction Co.
-published: false
+published: true
 summary: Auctioneer Website
 types:
   - web

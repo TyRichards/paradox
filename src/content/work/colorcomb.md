@@ -1,6 +1,6 @@
 ---
 title: Colorcomb LTD
-published: false
+published: true
 summary: eCommerce Web Design
 types:
   - web

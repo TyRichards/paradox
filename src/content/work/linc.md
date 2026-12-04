@@ -1,6 +1,6 @@
 ---
 title: LINC
-published: false
+published: true
 summary: Community Non-Profit Website Design
 types:
   - web

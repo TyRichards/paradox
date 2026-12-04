@@ -1,6 +1,6 @@
 ---
 title: Lead Me Into Temptation - Album Art
-published: false
+published: true
 types:
   - brand
   - print

@@ -1,6 +1,6 @@
 ---
 title: Color Snaps
-published: false
+published: true
 summary: eCommerce Web Design
 types:
   - web

@@ -1,6 +1,6 @@
 ---
 title: Cross Timbers
-published: false
+published: true
 summary: Multi-Campus Ministry Website
 types:
   - web

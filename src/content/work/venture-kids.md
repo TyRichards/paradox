@@ -1,6 +1,6 @@
 ---
 title: Venture Kids
-published: false
+published: true
 types:
   - brand
 client: Harvest Church

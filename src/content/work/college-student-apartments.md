@@ -1,6 +1,6 @@
 ---
 title: College Student Apartments
-published: false
+published: true
 summary: "Brand & Apartment Listing Website"
 types:
   - print

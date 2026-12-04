@@ -1,73 +1,57 @@
 {
   "header": {
     "skipToContent": "Skip to content",
-    "openMenu": "Open menu",
-    "menuTitle": "Menu"
+    "menuOpen": "Menu",
+    "menuClose": "Close",
+    "menuTitle": "Main"
   },
   "footer": {
-    "tagline": "Business process & automation, from Texas.",
-    "links": [
-      { "label": "Pricing", "href": "/pricing/" },
-      { "label": "Contact", "href": "/contact/" },
-      { "label": "Privacy", "href": "/privacy/" }
-    ],
-    "rssLabel": "RSS"
+    "tagline": "Business process & automation, from Texas."
   },
-  "pricing": {
-    "featuredDefaultLabel": "Main offer"
+  "tiers": {
+    "heading": "Three offers",
+    "lede": "Start with the $79 audit."
+  },
+  "letter": {
+    "name": "Ty Richards",
+    "role": "Founder, Paradox"
   },
   "work": {
     "title": "Work",
-    "description": "Selected projects by Paradox.",
-    "lede": "A few projects. More case studies are on the way.",
-    "empty": "Case studies are on the way.",
-    "eyebrow": "Work",
-    "typeLabel": "Type",
-    "clientLabel": "Client",
-    "dateLabel": "Date",
-    "visitSiteLabel": "Visit the live site",
-    "screenshotAltSuffix": "project screenshot",
-    "moreWorkLabel": "More work",
-    "types": { "brand": "Brand", "web": "Web", "print": "Print", "app": "App" }
-  },
-  "blog": {
-    "title": "Blog",
-    "description": "Notes on process and automation.",
-    "lede": "Notes on process and automation.",
-    "empty": "No posts yet.",
-    "eyebrow": "Blog",
-    "homeHeading": "From the blog",
-    "updatedLabel": "Updated",
-    "draftLabel": "Draft",
-    "feedTitle": "Paradox blog"
+    "description": "Brand, web, and app projects by Paradox.",
+    "lede": "Brand, web, and app projects from the Paradox Creative years.",
+    "empty": "Projects are on the way."
   },
   "contact": {
-    "nameLabel": "Name",
+    "subject": "New enquiry from the Paradox site",
+    "firstNameLabel": "First name",
+    "lastNameLabel": "Last name",
     "emailLabel": "Email",
-    "companyLabel": "Business name (optional)",
-    "offerLabel": "What are you interested in?",
+    "companyLabel": "Business name",
+    "websiteLabel": "Website URL",
+    "offerLabel": "What do you need help with?",
     "offerOther": "Not sure yet",
-    "messageLabel": "What’s going on?",
-    "messagePlaceholder": "Tell me what’s slowing you down.",
-    "submitLabel": "Send",
-    "sendingLabel": "Sending…",
-    "successTitle": "Thanks, your message is on its way.",
-    "successText": "Ty will reply by email.",
-    "errorTitle": "That didn’t go through",
-    "errorText": "Try again, or email instead.",
-    "notConfiguredTitle": "The contact form isn’t switched on yet",
-    "notConfiguredText": "Use the email address above for now.",
-    "tokenPending": "Wait for the spam check to finish, then send again.",
-    "errors": {
-      "too_large": "Your message is too long. Shorten it and try again.",
-      "not_configured": "The contact form isn’t switched on yet. Email instead.",
-      "bad_request": "The form didn't come through. Refresh the page and try again.",
-      "missing_fields": "Name, email, and a short note are required.",
-      "too_long": "One of the fields is too long.",
-      "invalid_email": "Enter a valid email address.",
-      "spam_check": "The spam check failed. Refresh the page and try again.",
-      "send_failed": "Your message couldn’t be sent. Try again or email instead."
-    }
+    "situationLabel": "What’s happening in the business right now?",
+    "situations": [
+      "Things keep falling through the cracks",
+      "We do the same work by hand, over and over",
+      "We’ve grown and the process hasn’t",
+      "We’re starting something new",
+      "Something else"
+    ],
+    "timingLabel": "When do you want to start?",
+    "timings": ["As soon as possible", "In the next month", "In the next few months", "Just exploring"],
+    "messageLabel": "Tell me more",
+    "messagePlaceholder": "What’s slowing you down? What would a good result look like?",
+    "sourceLabel": "How did you hear about Paradox?",
+    "sourcePlaceholder": "A friend, LinkedIn, a search…",
+    "submitLabel": "Get in touch",
+    "orEmail": "or email"
+  },
+  "thanks": {
+    "title": "Thanks, your message is on its way.",
+    "lede": "I’ll reply by email.",
+    "backLabel": "Back home"
   },
   "notFound": {
     "title": "That page isn’t here.",

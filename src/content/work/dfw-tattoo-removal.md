@@ -1,6 +1,6 @@
 ---
 title: DFW Tattoo Removal
-published: false
+published: true
 summary: Brochure Website
 types:
   - web

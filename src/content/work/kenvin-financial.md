@@ -1,6 +1,6 @@
 ---
 title: Kenvin Financial
-published: false
+published: true
 summary: Financial Advisor Website Design
 types:
   - web

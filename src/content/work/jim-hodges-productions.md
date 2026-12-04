@@ -1,6 +1,6 @@
 ---
 title: Jim Hodges Productions
-published: false
+published: true
 summary: "Music Producer Brand & Website"
 types:
   - brand

@@ -1,6 +1,6 @@
 ---
 title: Chris Bullard
-published: false
+published: true
 summary: "Brand & Artist Website"
 types:
   - brand

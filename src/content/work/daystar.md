@@ -1,6 +1,6 @@
 ---
 title: Daystar
-published: false
+published: true
 summary: Facebook App Design
 types:
   - web

@@ -1,6 +1,6 @@
 ---
 title: Dynamic Electric
-published: false
+published: true
 summary: "Brand & Landing Page Website"
 types:
   - brand

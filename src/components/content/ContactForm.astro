@@ -1,214 +1,282 @@
 ---
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
 import Button from "@/components/Button.astro";
 import Input from "@/components/form/Input.astro";
 import Select from "@/components/form/Select.astro";
 import Textarea from "@/components/form/Textarea.astro";
 import { getOffers } from "@/lib/content";
+import { site } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
-interface Props {
-  render?: boolean;
-  siteKey?: string;
-  class?: string;
+interface StepItem {
+  title: string;
+  body: string;
 }
 
-const { render = true, siteKey = "", class: className } = Astro.props;
-const configured = Boolean(siteKey);
+interface Props {
+  heading: string;
+  lede?: string;
+  steps?: {
+    heading: string;
+    items: StepItem[];
+  };
+}
 
-const t = ui.contact;
+const { heading, lede, steps } = Astro.props;
+
 const offers = await getOffers();
-const messages = {
-  submit: t.submitLabel,
-  sending: t.sendingLabel,
-  tokenPending: t.tokenPending,
-  errors: t.errors,
-};
+const offerOptions = [
+  ...offers.map((offer) => {
+    const price = [offer.data.price, offer.data.cadence].filter(Boolean).join(" ");
+    return `${offer.data.title} (${price})`;
+  }),
+  ui.contact.offerOther,
+];
+
+const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
 ---
 
-{render && (
-  <form
-    id="contact-form"
-    action="/api/contact"
-    method="post"
-    class:list={["contact-form_wrap", className]}
-    novalidate
-    data-configured={configured ? "true" : "false"}
-    data-messages={JSON.stringify(messages)}
-  >
-    {!configured && (
-      <div class="contact-form_note warning" role="status">
-        <p class="contact-form_note-title">{t.notConfiguredTitle}</p>
-        <p>{t.notConfiguredText}</p>
-      </div>
-    )}
+<Section class="contact_wrap" paddingTop="small" paddingBottom="large">
+  <div class="contact_inner">
+    <header class="contact_head">
+      <Heading tag="h1" maxWidth={18}>{heading}</Heading>
+      {lede && <Paragraph variant="large" class="color-faded">{lede}</Paragraph>}
+    </header>
 
-    <fieldset class="contact-form_fields" disabled={!configured}>
-        <Input label={t.nameLabel} name="name" placeholder="" autocomplete="name" required maxlength={200} />
-        <Input label={t.emailLabel} variant="email" name="email" placeholder="" required maxlength={320} />
-        <Input label={t.companyLabel} name="company" placeholder="" autocomplete="organization" maxlength={200} />
-        <Select
-          label={t.offerLabel}
-          name="offer"
-          id="contact-offer"
-          placeholder={t.offerOther}
-          options={offers.map((offer) => ({ value: offer.id, label: `${offer.data.title} (${offer.data.price})` }))}
+    <form
+      id="enquiry"
+      class="contact_form"
+      action={`https://formsubmit.co/${site.email}`}
+      method="POST"
+    >
+      <input type="hidden" name="_subject" value={ui.contact.subject} />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value={thanksUrl} />
+      <input
+        type="text"
+        name="_honey"
+        class="contact_honey"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+
+      <div class="contact_row">
+        <Input
+          variant="first-name"
+          name="first_name"
+          label={ui.contact.firstNameLabel}
+          required
         />
-      <Textarea label={t.messageLabel} name="message" minLines={6} required maxlength={5000} placeholder={t.messagePlaceholder} />
-
-      <div class="contact-form_trap" aria-hidden="true">
-        <label for="contact-website">Website</label>
-        <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        <Input
+          variant="last-name"
+          name="last_name"
+          label={ui.contact.lastNameLabel}
+          required
+        />
       </div>
 
-      {configured && <div class="cf-turnstile" data-sitekey={siteKey} data-action="contact" data-theme="light" />}
+      <Input
+        variant="email"
+        name="email"
+        label={ui.contact.emailLabel}
+        required
+      />
 
-      <div>
-        <Button type="submit" data-submit>{t.submitLabel}</Button>
+      <div class="contact_row">
+        <Input
+          variant="text"
+          name="company"
+          label={ui.contact.companyLabel}
+          autocomplete="organization"
+        />
+        <Input
+          variant="url"
+          name="website"
+          label={ui.contact.websiteLabel}
+          placeholder="https://"
+        />
       </div>
-    </fieldset>
 
-    <div data-status aria-live="polite"></div>
-  </form>
-)}
+      <Select
+        name="offer"
+        label={ui.contact.offerLabel}
+        options={offerOptions}
+      />
 
-{render && (
-<template id="contact-success">
-  <div class="contact-form_note success">
-    <p class="contact-form_note-title">{t.successTitle}</p>
-    <p>{t.successText}</p>
+      <Select
+        name="situation"
+        label={ui.contact.situationLabel}
+        options={ui.contact.situations}
+      />
+
+      <Select
+        name="timing"
+        label={ui.contact.timingLabel}
+        options={ui.contact.timings}
+      />
+
+      <Textarea
+        name="message"
+        label={ui.contact.messageLabel}
+        placeholder={ui.contact.messagePlaceholder}
+        minLines={4}
+        required
+      />
+
+      <Input
+        variant="text"
+        name="source"
+        label={ui.contact.sourceLabel}
+        placeholder={ui.contact.sourcePlaceholder}
+        autocomplete="off"
+      />
+
+      <div class="contact_submit">
+        <Button type="submit">{ui.contact.submitLabel}</Button>
+      </div>
+    </form>
+
+    <div class="contact_direct">
+      <p class="contact_alt">{ui.contact.orEmail}</p>
+      <a class="contact_mail" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+
+    {steps && steps.items.length > 0 && (
+      <section class="contact_next" aria-labelledby="contact-next-title">
+        <Heading tag="h2" variant="h4" id="contact-next-title" class="contact_next-title">
+          {steps.heading}
+        </Heading>
+        <ol class="contact_steps">
+          {steps.items.map((step, i) => (
+            <li class="contact_step">
+              <p class="contact_step-index" aria-hidden="true">{i + 1}</p>
+              <h3 class="contact_step-title text-style-h6">{step.title}</h3>
+              <p class="contact_step-body">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
   </div>
-</template>
-<template id="contact-error">
-  <div class="contact-form_note error">
-    <p class="contact-form_note-title">{t.errorTitle}</p>
-    <p data-message>{t.errorText}</p>
-  </div>
-</template>
-)}
-
-<script>
-  declare global {
-    interface Window {
-      turnstile?: { reset: (widget?: string | HTMLElement) => void };
-    }
-  }
-
-  type Messages = { submit: string; sending: string; tokenPending: string; errors: Record<string, string> };
-
-  const form = document.querySelector<HTMLFormElement>("#contact-form");
-  const messages: Messages = JSON.parse(form?.dataset.messages ?? "{}");
-  const params = new URLSearchParams(location.search);
-
-  const offerSelect = form?.querySelector<HTMLSelectElement>("#contact-offer");
-  const requestedOffer = params.get("offer");
-  if (offerSelect && requestedOffer && [...offerSelect.options].some((o) => o.value === requestedOffer)) {
-    offerSelect.value = requestedOffer;
-  }
-
-  function showStatus(kind: "success" | "error", message?: string) {
-    const target = form?.querySelector<HTMLElement>("[data-status]");
-    const template = document.querySelector<HTMLTemplateElement>(`#contact-${kind}`);
-    if (!target || !template) return;
-    const node = template.content.cloneNode(true) as DocumentFragment;
-    const text = node.querySelector<HTMLElement>("[data-message]");
-    if (message && text) text.textContent = message;
-    target.replaceChildren(node);
-  }
-
-  const errorMessage = (code?: string | null) => (code ? messages.errors?.[code] : undefined);
-
-  function setBusy(busy: boolean) {
-    const button = form?.querySelector<HTMLButtonElement>("[data-submit]");
-    if (!button) return;
-    button.disabled = busy;
-    button.setAttribute("aria-busy", String(busy));
-    const label = button.querySelector(".button_text") ?? button;
-    label.textContent = busy ? messages.sending : messages.submit;
-  }
-
-  const status = params.get("status");
-  if (status === "sent") showStatus("success");
-  if (status === "error") showStatus("error", errorMessage(params.get("code")));
-
-  form?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (form.dataset.configured !== "true") return;
-    if (!form.reportValidity()) return;
-
-    const data = new FormData(form);
-    if (!data.get("cf-turnstile-response")) {
-      showStatus("error", messages.tokenPending);
-      return;
-    }
-
-    setBusy(true);
-    try {
-      const res = await fetch(form.action, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new URLSearchParams(data as unknown as Record<string, string>),
-      });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (res.ok && body.ok) {
-        const offer = offerSelect?.value;
-        form.reset();
-        if (offerSelect && offer) offerSelect.value = offer;
-        showStatus("success");
-      } else {
-        showStatus("error", errorMessage(body.error));
-      }
-    } catch {
-      showStatus("error");
-    } finally {
-      setBusy(false);
-      window.turnstile?.reset();
-    }
-  });
-</script>
+</Section>
 
 <style is:global>
   @layer components {
-    .contact-form_wrap {
+    .contact_inner {
       width: 100%;
-      max-width: 36rem;
+      max-width: 44rem;
       display: flex;
       flex-direction: column;
-      gap: var(--space-6);
+      gap: var(--space-7);
     }
-    .contact-form_fields {
+
+    .contact_head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .contact_form {
       display: flex;
       flex-direction: column;
       gap: var(--space-5);
-      border: 0;
-      padding: 0;
-      margin: 0;
-      min-width: 0;
-      &:disabled {
-        opacity: 0.6;
+      scroll-margin-top: var(--space-6);
+
+      & .field-control {
+        border-color: var(--border);
       }
     }
-    .contact-form_trap {
+
+    .contact_honey {
       position: absolute;
-      left: -9999rem;
-      width: 0.0625rem;
-      height: 0.0625rem;
-      overflow: hidden;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
     }
-    .contact-form_note {
-      --_accent: var(--heading-accent);
+
+    .contact_row {
+      display: grid;
+      gap: var(--space-5);
+      @media (width >= 36rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .contact_submit {
+      padding-top: var(--space-2);
+    }
+
+    .contact_direct {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding-top: var(--space-3);
+    }
+
+    .contact_alt {
+      color: var(--text-2);
+    }
+
+    .contact_mail {
+      font-size: clamp(1.375rem, 3.6vw, 2.5rem);
+      font-weight: var(--primary-medium);
+      line-height: 1.15;
+      letter-spacing: var(--letter-spacing-tight);
+      overflow-wrap: anywhere;
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-decoration-thickness: var(--border-width);
+      text-underline-offset: 0.18em;
+      transition: text-decoration-color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-color: currentcolor;
+        }
+      }
+    }
+
+    .contact_next {
+      padding-top: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .contact_next-title {
+      margin: 0;
+    }
+
+    .contact_steps {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    .contact_step {
+      padding-top: var(--space-4);
+      border-top: var(--border-width) solid var(--border);
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
-      padding: var(--space-4) var(--space-5);
-      border-radius: var(--radius-small);
-      border-left: 0.25rem solid var(--_accent);
-      background-color: color-mix(in lab, var(--_accent) 10%, var(--background));
-      &.error {
-        --_accent: #c53030;
-      }
     }
-    .contact-form_note-title {
-      font-weight: var(--primary-bold);
+
+    .contact_step-index {
+      font-size: var(--text-small);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-2);
+    }
+
+    .contact_step-title {
+      margin: 0;
+    }
+
+    .contact_step-body {
+      color: var(--text-2);
     }
   }
 </style>

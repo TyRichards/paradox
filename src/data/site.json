@@ -3,13 +3,11 @@
   "title": "Paradox | Business Process & Automation",
   "description": "I fix the processes that slow businesses down, and automate the busywork. Run by Ty Richards in Texas.",
   "owner": "Ty Richards",
-  "emailDisplay": "ty at paradoxcreative dot com",
+  "email": "ty@paradoxcreative.com",
   "nav": [
     { "label": "Pricing", "href": "/pricing/" },
-    { "label": "Work", "href": "/work/" },
     { "label": "About", "href": "/about/" },
-    { "label": "Blog", "href": "/blog/" },
-    { "label": "Contact", "href": "/contact/" }
-  ],
-  "navCta": { "label": "Book a $79 Process Audit", "href": "/contact/?offer=process-audit" }
+    { "label": "Work", "href": "/work/", "style": "quiet" },
+    { "label": "Contact", "href": "/contact/", "style": "button" }
+  ]
 }

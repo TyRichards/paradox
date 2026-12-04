@@ -1,6 +1,6 @@
 ---
 title: Cooper Calisthenics Logo
-published: false
+published: true
 types:
   - brand
 client: Cooper Calisthenics

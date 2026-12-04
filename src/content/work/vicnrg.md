@@ -1,6 +1,6 @@
 ---
 title: VicNRG
-published: false
+published: true
 summary: Industrial Company Brochure Website
 types:
   - web

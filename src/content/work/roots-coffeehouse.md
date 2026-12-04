@@ -1,6 +1,6 @@
 ---
 title: Roots Coffeehouse
-published: false
+published: true
 summary: Café Franchise Website
 types:
   - web

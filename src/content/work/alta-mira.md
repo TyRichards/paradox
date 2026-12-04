@@ -1,6 +1,6 @@
 ---
 title: Alta Mira
-published: false
+published: true
 summary: Brochure Website
 types:
   - web

@@ -1,6 +1,6 @@
 ---
 title: Euphoria Entertainment
-published: false
+published: true
 types:
   - brand
 client: Euphoria Entertainment

@@ -1,6 +1,6 @@
 ---
 title: Sullivan Chimney Sweep Brand
-published: false
+published: true
 types:
   - brand
 client: Sullivan Chimney Sweep

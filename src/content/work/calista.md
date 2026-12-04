@@ -1,6 +1,6 @@
 ---
 title: Calista
-published: false
+published: true
 summary: Brochure Website
 types:
   - web

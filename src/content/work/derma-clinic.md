@@ -1,6 +1,6 @@
 ---
 title: Derma Clinic
-published: false
+published: true
 summary: Brochure Website
 types:
   - web

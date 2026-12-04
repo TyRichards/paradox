@@ -1,6 +1,6 @@
 ---
 title: Bronson Rock
-published: false
+published: true
 summary: Restaurant Website
 types:
   - web

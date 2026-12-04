@@ -1,6 +1,6 @@
 ---
 title: Prevention In Motion
-published: false
+published: true
 summary: Corporate Wellness Consultant Website
 types:
   - web

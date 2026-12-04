@@ -1,6 +1,6 @@
 ---
 title: North Texas Roofing
-published: false
+published: true
 summary: Roofing Company Website
 types:
   - web

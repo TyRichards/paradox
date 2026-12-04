@@ -1,74 +1,184 @@
 ---
 import NavLink from "@/components/global/NavLink.astro";
-import { getNav } from "@/lib/content";
 import { site } from "@/lib/site";
 import { ui } from "@/lib/ui";
-
-const nav = await getNav();
-const path = Astro.url.pathname;
-const inSection = (href: string) => href !== "/" && path.startsWith(href);
 ---
 
 <header class="nav_wrap">
   <a href="/" class="nav_logo">
     <img src="/logo.png" alt={site.name} width="511" height="97" class="nav_logo-img" />
   </a>
-  <nav class="nav_menu" aria-label={ui.header.menuTitle}>
+
+  {/* Desktop */}
+  <nav class="nav_desktop" aria-label={ui.header.menuTitle}>
     <ul class="nav_list" role="list">
-      {nav.map((item) => (
-        <NavLink href={item.href} data-section={inSection(item.href) ? "" : undefined}>
-          {item.label}
-        </NavLink>
+      {site.nav.map((item) => (
+        <NavLink href={item.href} class={item.style}>{item.label}</NavLink>
       ))}
     </ul>
   </nav>
+
+  {/* Mobile: a native disclosure, no JavaScript */}
+  <details class="nav_menu">
+    <summary class="nav_toggle">
+      <span class="nav_toggle-open">{ui.header.menuOpen}</span>
+      <span class="nav_toggle-close">{ui.header.menuClose}</span>
+    </summary>
+    <div class="nav_panel">
+      <nav aria-label={ui.header.menuTitle}>
+        <ul class="nav_panel-list" role="list">
+          {site.nav.map((item) => (
+            <NavLink href={item.href} class:list={["nav_panel-link", item.style]}>{item.label}</NavLink>
+          ))}
+        </ul>
+      </nav>
+      <a class="nav_panel-email" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </details>
 </header>
 
 <style is:global>
   @layer components {
     .nav_wrap {
+      --_bar: 4.5rem;
+      position: relative;
+      z-index: 10;
       width: var(--site-width);
       max-width: var(--max-width-main);
+      min-height: var(--_bar);
       margin-inline: auto;
-      padding-block: var(--space-6);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-4) var(--space-6);
+      gap: var(--space-6);
     }
     .nav_logo {
+      position: relative;
+      z-index: 2;
       display: block;
       border-radius: var(--radius-small);
     }
     .nav_logo-img {
       display: block;
-      height: 1.75rem;
+      height: 1.625rem;
       width: auto;
+      @media (prefers-color-scheme: dark) {
+        filter: brightness(0) invert(1);
+      }
     }
-    .nav_menu {
-      @media (width < 30rem) {
-        width: 100%;
+
+    /* Desktop */
+    .nav_desktop {
+      @media (width < 48rem) {
+        display: none;
       }
     }
     .nav_list {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      align-items: center;
       gap: var(--space-5);
     }
     .nav_link {
-      color: var(--text-2);
-      transition: color var(--hover-duration) var(--hover-ease);
+      font-size: var(--text-small);
+      transition:
+        color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
       @media (hover: hover) {
         &:hover {
-          color: var(--text);
+          color: var(--text-2);
         }
       }
-      &[aria-current="page"],
-      &[data-section] {
-        color: var(--text);
+      &[aria-current="page"] {
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+        text-decoration-thickness: var(--border-width);
       }
+      &.quiet {
+        font-size: 0.8125rem;
+        color: var(--text-2);
+        @media (hover: hover) {
+          &:hover {
+            color: var(--text);
+          }
+        }
+      }
+      &.button {
+        display: inline-block;
+        padding: 0.45em 1em;
+        border: var(--border-width) solid var(--border);
+        border-radius: var(--radius-small);
+        text-decoration: none;
+        @media (hover: hover) {
+          &:hover {
+            color: var(--text);
+            border-color: var(--text);
+          }
+        }
+        &[aria-current="page"] {
+          border-color: var(--text);
+        }
+      }
+    }
+
+    /* Mobile */
+    .nav_menu {
+      @media (width >= 48rem) {
+        display: none;
+      }
+    }
+    .nav_toggle {
+      position: relative;
+      z-index: 2;
+      display: block;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.45em 1em;
+      font-size: var(--text-small);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-small);
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+    .nav_toggle-close,
+    .nav_menu[open] .nav_toggle-open {
+      display: none;
+    }
+    .nav_menu[open] .nav_toggle-close {
+      display: inline;
+    }
+    .nav_panel {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow-y: auto;
+      padding: calc(var(--_bar) + var(--space-6)) var(--site-margin) var(--space-8);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+    .nav_panel-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .nav_panel-link.nav_link {
+      font-size: var(--h4);
+      line-height: var(--line-height-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      padding: 0;
+      border: 0;
+      &.quiet {
+        font-size: var(--h5);
+      }
+    }
+    .nav_panel-email {
+      color: var(--text-2);
+    }
+    html:has(.nav_menu[open]) {
+      overflow: hidden;
     }
   }
 </style>

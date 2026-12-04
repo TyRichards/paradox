@@ -1,6 +1,6 @@
 ---
 title: BigLeap
-published: false
+published: true
 summary: Crowd-Sourcing Non-Profit Website Design
 types:
   - web

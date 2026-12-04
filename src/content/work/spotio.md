@@ -1,6 +1,6 @@
 ---
 title: Spotio
-published: false
+published: true
 summary: "Mobile App Brand & Website"
 types:
   - brand

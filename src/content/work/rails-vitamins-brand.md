@@ -1,6 +1,6 @@
 ---
 title: Rails Vitamins Brand
-published: false
+published: true
 types:
   - brand
   - web

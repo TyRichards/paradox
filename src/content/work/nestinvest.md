@@ -1,6 +1,6 @@
 ---
 title: NestInvest
-published: false
+published: true
 summary: Crowd-funding Website
 types:
   - app

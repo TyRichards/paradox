@@ -1,6 +1,6 @@
 ---
 title: Victory Blue
-published: false
+published: true
 summary: "Industrial Product Brand & Brochure Website Design"
 types:
   - brand

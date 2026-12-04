@@ -1,6 +1,6 @@
 ---
 title: City View Church
-published: false
+published: true
 summary: "Brand & Brochure Website"
 types:
   - brand

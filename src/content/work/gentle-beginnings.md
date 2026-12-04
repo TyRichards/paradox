@@ -1,6 +1,6 @@
 ---
 title: Gentle Beginnings
-published: false
+published: true
 summary: Birth Center Brochure Website
 types:
   - web

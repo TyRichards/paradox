@@ -1,6 +1,6 @@
 ---
 title: Summer Tour 2015 Poster
-published: false
+published: true
 types:
   - print
 client: Casey Donahew Band

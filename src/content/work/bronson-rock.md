@@ -1,6 +1,6 @@
 ---
 title: Bronson Rock Brand
-published: false
+published: true
 types:
   - brand
   - print

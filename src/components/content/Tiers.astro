@@ -1,0 +1,132 @@
+---
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import ProcessAudit from "@/assets/tiers/process-audit.svg";
+import ProcessAutomation from "@/assets/tiers/process-automation.svg";
+import BrandWebFoundation from "@/assets/tiers/brand-web-foundation.svg";
+import { getOffers } from "@/lib/content";
+import { ui } from "@/lib/ui";
+
+interface Props {
+  /** h1 when the tiers are the whole page (Pricing), h2 on Home. */
+  headingTag?: "h1" | "h2";
+}
+
+const { headingTag = "h2" } = Astro.props;
+const itemTag = headingTag === "h1" ? "h2" : "h3";
+
+// Illustrations by offer id (the filename in src/content/offers/).
+const art = {
+  "process-audit": ProcessAudit,
+  "process-automation": ProcessAutomation,
+  "brand-web-foundation": BrandWebFoundation,
+} as const;
+
+const offers = await getOffers();
+const ItemTag = itemTag;
+---
+
+<Section class="tiers_wrap" gap="7">
+  <div class="tiers_head">
+    <Heading tag={headingTag} variant="h2" class="tiers_heading">{ui.tiers.heading}</Heading>
+    {ui.tiers.lede && <Paragraph variant="large" class="color-faded tiers_lede">{ui.tiers.lede}</Paragraph>}
+  </div>
+  <ul class="tiers_list" role="list">
+    {offers.map((offer) => {
+      const Art = art[offer.id as keyof typeof art];
+      const { title, price, cadence, summary, bullets, ctaLabel, featured } = offer.data;
+      return (
+        <li class="tiers_item" id={offer.id}>
+          {Art && <Art class="tiers_art" aria-hidden="true" />}
+          <ItemTag class="tiers_title text-style-h5">{title}</ItemTag>
+          <p class="tiers_price">
+            <span class="tiers_amount text-style-h3">{price}</span>
+            {cadence && <span class="tiers_cadence">{cadence}</span>}
+          </p>
+          <p class="tiers_summary">{summary}</p>
+          <ul class="tiers_points">
+            {bullets.map((point) => <li>{point}</li>)}
+          </ul>
+          <div class="tiers_action">
+            <Button element="link" href="/contact/#enquiry" variant={featured ? "main" : "link"}>{ctaLabel}</Button>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</Section>
+
+<style is:global>
+  @layer components {
+    .tiers_head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .tiers_heading,
+    .tiers_lede {
+      margin: 0;
+    }
+    .tiers_list {
+      width: 100%;
+      display: grid;
+      gap: var(--space-8) var(--site-gutter);
+      @media (width >= 56rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .tiers_item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding-top: var(--space-5);
+      border-top: var(--border-width) solid var(--border);
+    }
+    .tiers_art {
+      width: 100%;
+      max-width: 22rem;
+      height: auto;
+      margin-bottom: var(--space-3);
+      color: var(--text);
+      & .soft {
+        fill: var(--accent-soft);
+      }
+      & .accent {
+        fill: var(--accent);
+      }
+      & .accent-line {
+        stroke: var(--accent);
+      }
+    }
+    .tiers_title {
+      margin: 0;
+    }
+    .tiers_price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .tiers_amount {
+      font-weight: var(--primary-medium);
+    }
+    .tiers_cadence,
+    .tiers_summary,
+    .tiers_points {
+      color: var(--text-2);
+    }
+    .tiers_points {
+      padding-left: 1.25em;
+      list-style: disc;
+      & li + li {
+        margin-top: var(--space-1);
+      }
+    }
+    .tiers_action {
+      margin-top: auto;
+      padding-top: var(--space-4);
+    }
+  }
+</style>

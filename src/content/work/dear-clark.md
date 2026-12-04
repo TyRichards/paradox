@@ -1,6 +1,6 @@
 ---
 title: Dear Clark
-published: false
+published: true
 summary: eCommerce Website
 types:
   - web

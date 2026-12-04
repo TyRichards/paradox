@@ -1,6 +1,6 @@
 ---
 title: All In
-published: false
+published: true
 types:
   - brand
 client: Harvest Church

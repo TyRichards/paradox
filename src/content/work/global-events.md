@@ -1,6 +1,6 @@
 ---
 title: Global Events
-published: false
+published: true
 summary: Event Portfolio Website
 types:
   - web

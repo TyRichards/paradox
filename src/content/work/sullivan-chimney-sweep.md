@@ -1,6 +1,6 @@
 ---
 title: Sullivan Chimney Sweep
-published: false
+published: true
 summary: "Chimney Sweep Brand & Website"
 types:
   - brand

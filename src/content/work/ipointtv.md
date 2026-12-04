@@ -1,6 +1,6 @@
 ---
 title: iPointTV
-published: false
+published: true
 summary: "Brand & eCommerce Website"
 types:
   - brand

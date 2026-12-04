@@ -6,30 +6,19 @@ import { z } from 'astro/zod';
 
 export const WORK_TYPES = ['brand', 'web', 'print', 'app'] as const;
 
-const link = z.object({
-  label: z.string(),
-  href: z.string(),
-});
-
 const pages = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/pages' }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    eyebrow: z.string().optional(),
     heading: z.string().optional(),
     lede: z.string().optional(),
-    portrait: z.object({ src: z.string(), alt: z.string() }).optional(),
-    ctas: z.array(link).optional(),
-    audiences: z
+    steps: z
       .object({
         heading: z.string(),
         items: z.array(z.object({ title: z.string(), body: z.string() })),
       })
       .optional(),
-    offersSection: z.object({ heading: z.string(), intro: z.string().optional(), linkLabel: z.string() }).optional(),
-    workSection: z.object({ heading: z.string(), linkLabel: z.string() }).optional(),
-    closing: z.object({ heading: z.string(), text: z.string(), cta: link }).optional(),
   }),
 });
 
@@ -43,28 +32,7 @@ const offers = defineCollection({
     bullets: z.array(z.string()).min(1).max(5),
     ctaLabel: z.string(),
     featured: z.boolean().default(false),
-    featuredLabel: z.string().optional(),
     order: z.number().int().default(999),
-  }),
-});
-
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    cover: z.string().optional(),
-    coverAlt: z.string().optional(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-    legacy: z
-      .object({
-        wpId: z.number().int().optional(),
-        url: z.url().optional(),
-      })
-      .optional(),
   }),
 });
 
@@ -95,4 +63,4 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { pages, offers, blog, work };
+export const collections = { pages, offers, work };

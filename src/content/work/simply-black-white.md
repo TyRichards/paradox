@@ -1,6 +1,6 @@
 ---
 title: "Simply Black & White"
-published: false
+published: true
 summary: Photography Portfolio Website Design
 types:
   - web
