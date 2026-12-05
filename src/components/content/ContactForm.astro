@@ -141,7 +141,7 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
 
     <div class="contact_direct">
       <p class="contact_alt">{ui.contact.orEmail}</p>
-      <a class="contact_mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <Fragment set:html="<!--email_off-->" /><a class="contact_mail" href={`mailto:${site.email}`}>{site.email}</a><Fragment set:html="<!--/email_off-->" />
     </div>
 
     {steps && steps.items.length > 0 && (

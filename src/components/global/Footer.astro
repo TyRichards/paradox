@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 
 <footer class="footer_wrap text-style-small">
   <p>&copy; {year} {site.name}. {ui.footer.tagline}</p>
-  <a class="footer_link" href={`mailto:${site.email}`}>{site.email}</a>
+  <Fragment set:html="<!--email_off-->" /><a class="footer_link" href={`mailto:${site.email}`}>{site.email}</a><Fragment set:html="<!--/email_off-->" />
 </footer>
 
 <style is:global>

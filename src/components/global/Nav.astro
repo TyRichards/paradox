@@ -32,7 +32,7 @@ import { ui } from "@/lib/ui";
           ))}
         </ul>
       </nav>
-      <a class="nav_panel-email" href={`mailto:${site.email}`}>{site.email}</a>
+      <Fragment set:html="<!--email_off-->" /><a class="nav_panel-email" href={`mailto:${site.email}`}>{site.email}</a><Fragment set:html="<!--/email_off-->" />
     </div>
   </details>
 </header>
