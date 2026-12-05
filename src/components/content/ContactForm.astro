@@ -177,6 +177,9 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
+      & > * {
+        margin: 0;
+      }
     }
 
     .contact_form {
