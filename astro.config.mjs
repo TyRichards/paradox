@@ -6,7 +6,7 @@ import { loadEnv } from 'vite';
 // The site URL drives canonical links, Open Graph URLs, the sitemap, and robots.txt.
 // Set PUBLIC_SITE_URL (Cloudflare Pages → Settings → Variables) once a custom domain is live.
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
-const site = env.PUBLIC_SITE_URL || 'https://paradox-cnd.pages.dev';
+const site = env.PUBLIC_SITE_URL || 'https://paradoxagency.com';
 
 // https://astro.build/config
 export default defineConfig({
