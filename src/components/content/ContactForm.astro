@@ -38,6 +38,7 @@ const offerOptions = [
 const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
 ---
 
+<Fragment set:html="<!--email_off-->" />
 <Section class="contact_wrap" paddingTop="small" paddingBottom="large">
   <div class="contact_inner">
     <header class="contact_head">
@@ -141,7 +142,7 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
 
     <div class="contact_direct">
       <p class="contact_alt">{ui.contact.orEmail}</p>
-      <Fragment set:html="<!--email_off-->" /><a class="contact_mail" href={`mailto:${site.email}`}>{site.email}</a><Fragment set:html="<!--/email_off-->" />
+      <a class="contact_mail" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
 
     {steps && steps.items.length > 0 && (
@@ -162,6 +163,7 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
     )}
   </div>
 </Section>
+<Fragment set:html="<!--/email_off-->" />
 
 <style is:global>
   @layer components {
