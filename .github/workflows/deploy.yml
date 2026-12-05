@@ -1,0 +1,32 @@
+# Every push deploys to Cloudflare Pages (project "paradox").
+# main -> production (paradoxagency.com). Any other branch -> preview at
+# <branch>.paradox-cnd.pages.dev (dev branch -> dev.paradoxagency.com).
+name: Deploy
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name paradox --branch ${{ github.ref_name }} --commit-hash ${{ github.sha }}
