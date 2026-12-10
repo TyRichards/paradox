@@ -5,6 +5,10 @@
     "menuClose": "Close",
     "menuTitle": "Main"
   },
+  "hero": {
+    "primary": "Get Started",
+    "secondary": "Reach Out"
+  },
   "footer": {
     "tagline": "Business process & automation, from Texas."
   },

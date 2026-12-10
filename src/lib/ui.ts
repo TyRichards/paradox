@@ -11,6 +11,7 @@ const uiSchema = z.object({
     menuClose: z.string(),
     menuTitle: z.string(),
   }),
+  hero: z.object({ primary: z.string(), secondary: z.string() }),
   footer: z.object({ tagline: z.string() }),
   tiers: z.object({ heading: z.string(), lede: z.string().optional() }),
   letter: z.object({ name: z.string(), role: z.string() }),

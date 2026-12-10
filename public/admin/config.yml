@@ -208,6 +208,12 @@ collections:
               - { name: menuOpen, label: Mobile menu open label, widget: string }
               - { name: menuClose, label: Mobile menu close label, widget: string }
               - { name: menuTitle, label: Navigation aria label, widget: string }
+          - name: hero
+            label: Home hero buttons
+            widget: object
+            fields:
+              - { name: primary, label: Primary button (links to /pricing/), widget: string }
+              - { name: secondary, label: Secondary button (links to /contact/), widget: string }
           - name: footer
             label: Footer
             widget: object
