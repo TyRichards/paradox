@@ -1,176 +1,44 @@
 ---
-import Section from "@/components/wrapper/Section.astro";
-import Heading from "@/components/typography/Heading.astro";
-import RichText from "@/components/typography/RichText.astro";
-import SignatureTy from "@/assets/letter/signature-ty.svg";
-import { ui } from "@/lib/ui";
+// Personal letter: flat sheet with Markdown body, signature and byline. About shows the portrait centered above it.
+import Section from '@/components/mdx/Section.astro';
+import SignatureTy from '@/assets/letter/signature-ty.svg';
+import { ui } from '@/lib/ui';
 
 interface Props {
   /** Centered intro heading above the letter (used on About). */
   heading?: string;
   /** Show Ty's portrait centered above the letter (About) instead of beside the signature (Home). */
   portraitTop?: boolean;
-  /** Top section padding. */
-  paddingTop?: "none" | "small" | "medium" | "large";
+  class?: string;
 }
 
-const { heading, portraitTop = false, paddingTop = "medium" } = Astro.props;
+const { heading, portraitTop = false, class: cls } = Astro.props;
 ---
 
-<Section class="letter_wrap" paddingTop={paddingTop} paddingBottom="large">
+<Section class:list={['overflow-x-clip', cls]}>
   {portraitTop && (
-    <div class="letter_intro">
-      <img
-        src="/images/ty-richards.png"
-        alt={ui.letter.name}
-        width="600"
-        height="600"
-        class="letter_portrait"
-      />
-      {heading && (
-        <Heading tag="h1" variant="h3" class="letter_heading">{heading}</Heading>
-      )}
+    <div class="mx-auto mb-14 flex max-w-[40rem] flex-col items-center gap-7 text-center">
+      <img src="/images/ty-richards.png" alt={ui.letter.name} width="600" height="600" class="x-portrait" />
+      {heading && <h1 class="text-[length:var(--text-x-h3)] leading-[1.04]">{heading}</h1>}
     </div>
   )}
 
-  <div class="letter_stack">
-    <article class="letter_sheet">
-      <RichText class="letter_body">
-        <slot />
-      </RichText>
+  <article class="x-letter">
+    <div class="x-prose prose">
+      <slot />
+    </div>
 
-      <footer class="letter_signoff">
-        <SignatureTy class="letter_signature" aria-hidden="true" />
-        <div class="letter_author">
-          {!portraitTop && (
-            <img
-              src="/images/ty-richards.png"
-              alt={ui.letter.name}
-              width="600"
-              height="600"
-              loading="lazy"
-              decoding="async"
-              class="letter_avatar"
-            />
-          )}
-          <dl class="letter_byline">
-            <dt>{ui.letter.name}</dt>
-            <dd>{ui.letter.role}</dd>
-          </dl>
-        </div>
-      </footer>
-    </article>
-  </div>
+    <footer class="mt-10 flex flex-col items-start gap-3.5">
+      <SignatureTy class="h-[3.25rem] w-auto text-base-content" aria-hidden="true" />
+      <div class="flex items-center gap-3.5">
+        {!portraitTop && (
+          <img src="/images/ty-richards.png" alt={ui.letter.name} width="600" height="600" loading="lazy" decoding="async" class="x-avatar" />
+        )}
+        <dl class="flex flex-col gap-1">
+          <dt class="leading-tight font-semibold">{ui.letter.name}</dt>
+          <dd class="x-eyebrow">{ui.letter.role}</dd>
+        </dl>
+      </div>
+    </footer>
+  </article>
 </Section>
-
-<style is:global>
-  @layer components {
-    .letter_wrap {
-      overflow-x: clip;
-    }
-
-    .letter_intro {
-      width: 100%;
-      max-width: 40rem;
-      margin-inline: auto;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-5);
-    }
-
-    .letter_portrait {
-      width: clamp(9.5rem, 26vw, 13.5rem);
-      height: clamp(9.5rem, 26vw, 13.5rem);
-      border-radius: var(--radius-round);
-      object-fit: cover;
-      border: var(--border-width) solid var(--border);
-    }
-
-    .letter_heading {
-      margin: 0;
-      text-wrap: balance;
-    }
-
-    .letter_stack {
-      width: min(100%, 42rem);
-      margin-inline: auto;
-    }
-
-    /* A flat sheet: no shadows or tilt, just a lighter panel on the page. */
-    .letter_sheet {
-      background-color: var(--panel);
-      border: var(--border-width) solid var(--border);
-      border-radius: var(--radius-panel);
-      padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1.5rem, 5.5vw, 4rem);
-    }
-
-    .letter_body {
-      max-width: none;
-      margin-top: 0;
-
-      & a {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-        text-decoration-thickness: var(--border-width);
-        text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
-        transition: text-decoration-color var(--hover-duration) var(--hover-ease);
-        @media (hover: hover) {
-          &:hover {
-            text-decoration-color: var(--accent);
-          }
-        }
-      }
-    }
-
-    .letter_signoff {
-      margin-top: var(--space-6);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-3);
-    }
-
-    .letter_signature {
-      width: auto;
-      height: 3.25rem;
-      color: var(--text);
-    }
-
-    .letter_author {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-    }
-
-    .letter_avatar {
-      width: 3.25rem;
-      height: 3.25rem;
-      flex: none;
-      border-radius: var(--radius-round);
-      object-fit: cover;
-      border: var(--border-width) solid var(--border);
-    }
-
-    .letter_byline {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-
-      & dt {
-        font-weight: var(--primary-medium);
-        line-height: var(--line-height-large);
-      }
-
-      & dd {
-        font-size: 0.8125rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: lowercase;
-        color: var(--text-2);
-        line-height: var(--line-height-large);
-      }
-    }
-  }
-</style>

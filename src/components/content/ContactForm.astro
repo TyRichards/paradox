@@ -1,14 +1,9 @@
 ---
-import Section from "@/components/wrapper/Section.astro";
-import Heading from "@/components/typography/Heading.astro";
-import Paragraph from "@/components/typography/Paragraph.astro";
-import Button from "@/components/Button.astro";
-import Input from "@/components/form/Input.astro";
-import Select from "@/components/form/Select.astro";
-import Textarea from "@/components/form/Textarea.astro";
-import { getOffers } from "@/lib/content";
-import { site } from "@/lib/site";
-import { ui } from "@/lib/ui";
+// "Start a conversation" page: FormSubmit form (no JS, action and fields unchanged), direct email, and next steps.
+import Section from '@/components/mdx/Section.astro';
+import { getOffers } from '@/lib/content';
+import { site } from '@/lib/site';
+import { ui } from '@/lib/ui';
 
 interface StepItem {
   title: string;
@@ -25,137 +20,106 @@ interface Props {
 }
 
 const { heading, lede, steps } = Astro.props;
+const t = ui.contact;
 
 const offers = await getOffers();
 const offerOptions = [
   ...offers.map((offer) => {
-    const price = [offer.data.price, offer.data.cadence].filter(Boolean).join(" ");
+    const price = [offer.data.price, offer.data.cadence].filter(Boolean).join(' ');
     return `${offer.data.title} (${price})`;
   }),
-  ui.contact.offerOther,
+  t.offerOther,
 ];
 
-const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
+const selects = [
+  { name: 'offer', label: t.offerLabel, options: offerOptions },
+  { name: 'situation', label: t.situationLabel, options: t.situations },
+  { name: 'timing', label: t.timingLabel, options: t.timings },
+];
+
+const thanksUrl = new URL('/contact/thanks/', Astro.site).toString();
 ---
 
 <Fragment set:html="<!--email_off-->" />
-<Section class="contact_wrap" paddingBottom="large">
-  <div class="contact_inner">
-    <header class="contact_head">
-      <Heading tag="h1" maxWidth={18}>{heading}</Heading>
-      {lede && <Paragraph variant="large" class="color-faded">{lede}</Paragraph>}
+<Section>
+  <div class="flex max-w-[44rem] flex-col gap-12">
+    <header class="x-head">
+      <h1 class="max-w-[18ch]">{heading}</h1>
+      {lede && <p class="x-lead">{lede}</p>}
     </header>
 
-    <form
-      id="enquiry"
-      class="contact_form"
-      action={`https://formsubmit.co/${site.email}`}
-      method="POST"
-    >
-      <input type="hidden" name="_subject" value={ui.contact.subject} />
+    <form id="enquiry" class="flex flex-col gap-7" action={`https://formsubmit.co/${site.email}`} method="POST">
+      <input type="hidden" name="_subject" value={t.subject} />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_next" value={thanksUrl} />
-      <input
-        type="text"
-        name="_honey"
-        class="contact_honey"
-        tabindex="-1"
-        autocomplete="off"
-        aria-hidden="true"
-      />
+      <input type="text" name="_honey" class="x-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-      <div class="contact_row">
-        <Input
-          variant="first-name"
-          name="first_name"
-          label={ui.contact.firstNameLabel}
-          required
-        />
-        <Input
-          variant="last-name"
-          name="last_name"
-          label={ui.contact.lastNameLabel}
-          required
-        />
+      <div class="grid gap-7 sm:grid-cols-2">
+        <label class="x-field">
+          <span><span>{t.firstNameLabel}</span><span class="x-field-star" aria-hidden="true">*</span></span>
+          <input class="input" type="text" name="first_name" placeholder={t.firstNameLabel} inputmode="text" autocomplete="given-name" required />
+        </label>
+        <label class="x-field">
+          <span><span>{t.lastNameLabel}</span><span class="x-field-star" aria-hidden="true">*</span></span>
+          <input class="input" type="text" name="last_name" placeholder={t.lastNameLabel} inputmode="text" autocomplete="family-name" required />
+        </label>
       </div>
 
-      <Input
-        variant="email"
-        name="email"
-        label={ui.contact.emailLabel}
-        required
-      />
+      <label class="x-field">
+        <span><span>{t.emailLabel}</span><span class="x-field-star" aria-hidden="true">*</span></span>
+        <input class="input" type="email" name="email" placeholder={t.emailLabel} inputmode="email" autocomplete="email" required />
+      </label>
 
-      <div class="contact_row">
-        <Input
-          variant="text"
-          name="company"
-          label={ui.contact.companyLabel}
-          autocomplete="organization"
-        />
-        <Input
-          variant="url"
-          name="website"
-          label={ui.contact.websiteLabel}
-          placeholder="https://"
-        />
+      <div class="grid gap-7 sm:grid-cols-2">
+        <label class="x-field">
+          <span><span>{t.companyLabel}</span></span>
+          <input class="input" type="text" name="company" placeholder={t.companyLabel} inputmode="text" autocomplete="organization" />
+        </label>
+        <label class="x-field">
+          <span><span>{t.websiteLabel}</span></span>
+          <input class="input" type="url" name="website" placeholder="https://" inputmode="url" autocomplete="url" />
+        </label>
       </div>
 
-      <Select
-        name="offer"
-        label={ui.contact.offerLabel}
-        options={offerOptions}
-      />
+      {selects.map((field) => (
+        <label class="x-field">
+          <span><span>{field.label}</span></span>
+          <select class="select" name={field.name}>
+            <option value="" disabled selected hidden>Select one…</option>
+            {field.options.map((option) => <option value={option}>{option}</option>)}
+          </select>
+        </label>
+      ))}
 
-      <Select
-        name="situation"
-        label={ui.contact.situationLabel}
-        options={ui.contact.situations}
-      />
+      <label class="x-field">
+        <span><span>{t.messageLabel}</span><span class="x-field-star" aria-hidden="true">*</span></span>
+        <textarea class="textarea min-h-32 field-sizing-content" name="message" placeholder={t.messagePlaceholder} required rows="4"></textarea>
+      </label>
 
-      <Select
-        name="timing"
-        label={ui.contact.timingLabel}
-        options={ui.contact.timings}
-      />
+      <label class="x-field">
+        <span><span>{t.sourceLabel}</span></span>
+        <input class="input" type="text" name="source" placeholder={t.sourcePlaceholder} inputmode="text" autocomplete="off" />
+      </label>
 
-      <Textarea
-        name="message"
-        label={ui.contact.messageLabel}
-        placeholder={ui.contact.messagePlaceholder}
-        minLines={4}
-        required
-      />
-
-      <Input
-        variant="text"
-        name="source"
-        label={ui.contact.sourceLabel}
-        placeholder={ui.contact.sourcePlaceholder}
-        autocomplete="off"
-      />
-
-      <div class="contact_submit">
-        <Button type="submit">{ui.contact.submitLabel}</Button>
+      <div class="pt-2">
+        <button type="submit" class="btn btn-x">{t.submitLabel}</button>
       </div>
     </form>
 
-    <div class="contact_direct">
-      <p class="contact_alt">{ui.contact.orEmail}</p>
-      <a class="contact_mail" href={`mailto:${site.email}`}>{site.email}</a>
+    <div class="flex flex-col items-start gap-2.5 pt-3">
+      <p class="x-eyebrow">{t.orEmail}</p>
+      <a class="x-mail x-link" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
 
     {steps && steps.items.length > 0 && (
-      <section class="contact_next" aria-labelledby="contact-next-title">
-        <Heading tag="h2" variant="h4" id="contact-next-title" class="contact_next-title">
-          {steps.heading}
-        </Heading>
-        <ol class="contact_steps">
+      <section class="flex flex-col gap-7 pt-7" aria-labelledby="contact-next-title">
+        <h2 id="contact-next-title" class="text-[length:var(--text-x-h4)] leading-[1.15]">{steps.heading}</h2>
+        <ol class="grid gap-10">
           {steps.items.map((step, i) => (
-            <li class="contact_step">
-              <p class="contact_step-index" aria-hidden="true">{i + 1}</p>
-              <h3 class="contact_step-title text-style-h6">{step.title}</h3>
-              <p class="contact_step-body">{step.body}</p>
+            <li class="x-step">
+              <p class="x-eyebrow tabular-nums" aria-hidden="true">{i + 1}</p>
+              <h3 class="text-[length:var(--text-x-h6)] leading-[1.25]">{step.title}</h3>
+              <p class="text-muted">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -164,130 +128,3 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
   </div>
 </Section>
 <Fragment set:html="<!--/email_off-->" />
-
-<style is:global>
-  @layer components {
-    .contact_inner {
-      width: 100%;
-      max-width: 44rem;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-7);
-    }
-
-    .contact_head {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      & > * {
-        margin: 0;
-      }
-    }
-
-    .contact_form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-5);
-      scroll-margin-top: var(--space-6);
-
-      & .field-control {
-        border-color: color-mix(in srgb, var(--text) 50%, transparent);
-        &:focus-visible {
-          border-color: var(--text);
-        }
-      }
-    }
-
-    .contact_honey {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .contact_row {
-      display: grid;
-      gap: var(--space-5);
-      @media (width >= 36rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .contact_submit {
-      padding-top: var(--space-2);
-    }
-
-    .contact_direct {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-2);
-      padding-top: var(--space-3);
-    }
-
-    .contact_alt,
-    .contact_step-index {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: lowercase;
-      color: var(--text-2);
-    }
-
-    .contact_mail {
-      font-size: clamp(1.375rem, 3.6vw, 2.5rem);
-      font-weight: var(--primary-medium);
-      line-height: 1.15;
-      letter-spacing: var(--letter-spacing-tight);
-      overflow-wrap: anywhere;
-      text-decoration: underline;
-      text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
-      text-decoration-thickness: var(--border-width);
-      text-underline-offset: 0.18em;
-      transition: text-decoration-color var(--hover-duration) var(--hover-ease);
-      @media (hover: hover) {
-        &:hover {
-          text-decoration-color: currentcolor;
-        }
-      }
-    }
-
-    .contact_next {
-      padding-top: var(--space-5);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-5);
-    }
-
-    .contact_next-title {
-      margin: 0;
-    }
-
-    .contact_steps {
-      display: grid;
-      gap: var(--space-6);
-    }
-
-    .contact_step {
-      padding-top: var(--space-4);
-      border-top: var(--border-width) solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-
-    .contact_step-index {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .contact_step-title {
-      margin: 0;
-    }
-
-    .contact_step-body {
-      color: var(--text-2);
-    }
-  }
-</style>

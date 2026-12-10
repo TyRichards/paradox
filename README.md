@@ -5,7 +5,7 @@ Static site for Paradox, Ty Richards' business process & automation agency. It r
 ## Stack
 
 - **[Astro 7](https://astro.build/)** + **TypeScript** (strict), static output (`dist/`)
-- **[Lumos for Astro](https://github.com/lumosframework/lumos-for-astro)** (MIT, Timothy Ricks): plain CSS custom properties and a few Astro primitives. No Tailwind.
+- **[Tailwind CSS v4](https://tailwindcss.com/)** (via `@tailwindcss/vite`) + **[DaisyUI v5](https://daisyui.com/)** with two custom themes, **Work Sans** via `@fontsource-variable/work-sans`, and Font Awesome 6 icons inlined at build time from Iconify JSON. The rules follow `docs/stack-playbook.md` (see `AGENTS.md`).
 - **Markdown content collections** as the source of truth (`src/content/`, schemas in `src/content.config.ts`)
 - **[Sveltia CMS](https://sveltiacms.app/en/)**: a Git-based editor over the same files, at `/admin/`. No database.
 - **Cloudflare Pages** (free plan): static hosting, with `_redirects` / `_headers` in `public/`. One Pages Function (`functions/api/contact.ts`) handles contact-form POSTs on the free Functions quota. No D1, R2, or paid Workers.
@@ -57,13 +57,13 @@ Full guide: **[docs/CMS.md](docs/CMS.md)**. The short version:
 
 `public/admin/config.yml` must stay in sync with `src/content.config.ts`. `npm run build` fails on content that doesn't match the schema.
 
-## Design system: Lumos for Astro
+## Design system
 
-The site uses [Lumos for Astro](https://github.com/lumosframework/lumos-for-astro) by Timothy Ricks (MIT; see `THIRD-PARTY-NOTICES.md`), vendored from upstream commit `43e4d529`. The direction is minimal: lots of whitespace, a strong type scale, one accent color, and one primary button per page.
+Stack and rules: [`docs/stack-playbook.md`](docs/stack-playbook.md), summarized in `AGENTS.md`. The look follows minimalcompany.com: paper #EAE9E3, ink #1E1D1C, mint #72EBC7 as the one brand color, Work Sans with 650 lowercase headings, pill buttons.
 
-- **Tokens:** `src/styles/lumos/base.css` (fluid `clamp()` type and spacing scale, themes), `patterns.css`, and `utilities.css` are upstream files, kept unchanged so they can be upgraded. Paradox overrides live in `src/styles/paradox.css`: a paper/ink palette (#EAE9E3 / #1E1D1C) modeled on minimalcompany.com, `--accent` (#FF2E00) as the only accent, self-hosted Work Sans (`public/fonts/`), lowercase display headings, and pill controls. Light is the default; the header toggle sets `html[data-theme="dark"]` and remembers it in `localStorage` (the inline script in `BaseLayout.astro` is the site's only client JS).
-- **Primitives:** only the components the pages use are vendored: `Section`, `ButtonWrapper`, `Heading`, `Paragraph`, `RichText`, `Button`, `Img`, `Icon`, `Input`, `Select`, `Textarea`, `NavLink`, `SkipLink`.
-- **Custom blocks:** `src/components/content/` (`HeroHome`, `ItemList`, `ContactForm`) plus `global/Nav` and `global/Footer`. Each owns its CSS in `<style is:global>` under `@layer components`, with root classes ending in `_wrap`, per Lumos's [`LUMOS.md`](https://github.com/lumosframework/lumos-for-astro/blob/main/LUMOS.md).
+- **One stylesheet:** `src/styles/global.css` holds the Tailwind import, the two DaisyUI themes (`paradox-light`, the default, and `paradox-dark`), the `@theme` tokens, and the small `x-*` component classes. Hex values live only there.
+- **Light by default, manual dark:** the header toggle is a DaisyUI `theme-controller`; a tiny inline script in `BaseLayout.astro` applies a saved choice before paint and stores it in `localStorage`. The OS setting is ignored on purpose.
+- **Components:** MDX primitives in `src/components/mdx/` (`Section`, `Button`, registered in `index.ts` with `Icon`), header/footer in `src/components/site/`, page sections in `src/components/content/` (`Tiers`, `Letter`, `WorkGrid`, `ContactForm`).
 
 ## Contact form
 
@@ -142,12 +142,12 @@ src/
   content.config.ts Collection schemas (Zod)
   data/site.json    Site settings (CMS-editable)
   data/ui.json      Interface text (CMS-editable)
-  components/       Lumos primitives (wrapper/, typography/, form/, media/, global/, Button)
-  components/content/  Paradox blocks: HeroHome, ItemList, ContactForm
+  components/       Icon.astro, mdx/ (Section, Button), site/ (SiteHeader, SiteFooter)
+  components/content/  Page sections: Tiers, Letter, WorkGrid, ContactForm
   layouts/          BaseLayout
   lib/              Content helpers, site settings loader
   pages/            Routes
-  styles/global.css    CSS entry: Lumos layers + paradox.css brand tokens
+  styles/global.css    The only stylesheet: Tailwind + DaisyUI themes + tokens + x-* classes
 docs/CMS.md         Editor/admin guide
 IMPORT.md           Plan for the full WordPress (WXR) import
 ```

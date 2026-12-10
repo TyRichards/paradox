@@ -1,19 +1,16 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Section from '@/components/wrapper/Section.astro';
-import ButtonWrapper from '@/components/wrapper/ButtonWrapper.astro';
-import Heading from '@/components/typography/Heading.astro';
-import Paragraph from '@/components/typography/Paragraph.astro';
-import Button from '@/components/Button.astro';
+import Section from '@/components/mdx/Section.astro';
+import Button from '@/components/mdx/Button.astro';
 import { ui } from '@/lib/ui';
 ---
 
 <BaseLayout title={ui.thanks.title} noindex>
-  <Section paddingBottom="large" gap="5">
-    <Heading tag="h1" maxWidth={18}>{ui.thanks.title}</Heading>
-    <Paragraph variant="large" class="color-faded">{ui.thanks.lede}</Paragraph>
-    <ButtonWrapper marginTop="6">
-      <Button element="link" href="/">{ui.thanks.backLabel}</Button>
-    </ButtonWrapper>
+  <Section>
+    <h1 class="max-w-[18ch]">{ui.thanks.title}</h1>
+    <p class="x-lead mt-6">{ui.thanks.lede}</p>
+    <div class="mt-9">
+      <Button href="/">{ui.thanks.backLabel}</Button>
+    </div>
   </Section>
 </BaseLayout>

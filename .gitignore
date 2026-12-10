@@ -15,7 +15,7 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
 .dev.vars
 .wrangler/
 
@@ -27,3 +27,6 @@ pnpm-debug.log*
 
 # WordPress export / import working files (see IMPORT.md)
 import/
+
+# QA output (Playwright parity screenshots)
+parity-out/

@@ -1,136 +1,61 @@
 ---
-import Section from "@/components/wrapper/Section.astro";
-import Heading from "@/components/typography/Heading.astro";
-import Paragraph from "@/components/typography/Paragraph.astro";
-import Button from "@/components/Button.astro";
-import ProcessAudit from "@/assets/tiers/process-audit.svg";
-import ProcessAutomation from "@/assets/tiers/process-automation.svg";
-import BrandWebFoundation from "@/assets/tiers/brand-web-foundation.svg";
-import { getOffers } from "@/lib/content";
-import { ui } from "@/lib/ui";
+// The three offers (Home and Pricing). primaryCta=false outlines every button (Home already has its hero primary).
+import Section from '@/components/mdx/Section.astro';
+import Button from '@/components/mdx/Button.astro';
+import ProcessAudit from '@/assets/tiers/process-audit.svg';
+import ProcessAutomation from '@/assets/tiers/process-automation.svg';
+import BrandWebFoundation from '@/assets/tiers/brand-web-foundation.svg';
+import { getOffers } from '@/lib/content';
+import { ui } from '@/lib/ui';
 
 interface Props {
   /** h1 when the tiers are the whole page (Pricing), h2 on Home. */
-  headingTag?: "h1" | "h2";
+  headingTag?: 'h1' | 'h2';
+  /** Show the featured offer's button as the page's primary (mint) button. */
+  primaryCta?: boolean;
+  class?: string;
 }
 
-const { headingTag = "h2" } = Astro.props;
-const itemTag = headingTag === "h1" ? "h2" : "h3";
+const { headingTag = 'h2', primaryCta = true, class: cls } = Astro.props;
+const Heading = headingTag;
+const ItemTag = headingTag === 'h1' ? 'h2' : 'h3';
 
 // Illustrations by offer id (the filename in src/content/offers/).
 const art = {
-  "process-audit": ProcessAudit,
-  "process-automation": ProcessAutomation,
-  "brand-web-foundation": BrandWebFoundation,
+  'process-audit': ProcessAudit,
+  'process-automation': ProcessAutomation,
+  'brand-web-foundation': BrandWebFoundation,
 } as const;
 
 const offers = await getOffers();
-const ItemTag = itemTag;
 ---
 
-<Section class="tiers_wrap" gap="7">
-  <div class="tiers_head">
-    <Heading tag={headingTag} variant="h2" class="tiers_heading">{ui.tiers.heading}</Heading>
-    {ui.tiers.lede && <Paragraph variant="large" class="color-faded tiers_lede">{ui.tiers.lede}</Paragraph>}
+<Section class={cls}>
+  <div class="x-head">
+    <Heading class="text-[length:var(--text-x-h2)]">{ui.tiers.heading}</Heading>
+    {ui.tiers.lede && <p class="x-lead">{ui.tiers.lede}</p>}
   </div>
-  <ul class="tiers_list" role="list">
+  <ul class="mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-3" role="list">
     {offers.map((offer) => {
       const Art = art[offer.id as keyof typeof art];
       const { title, price, cadence, summary, bullets, ctaLabel, featured } = offer.data;
       return (
-        <li class="tiers_item" id={offer.id}>
-          {Art && <Art class="tiers_art" aria-hidden="true" />}
-          <ItemTag class="tiers_title text-style-h5">{title}</ItemTag>
-          <p class="tiers_price">
-            <span class="tiers_amount text-style-h3">{price}</span>
-            {cadence && <span class="tiers_cadence">{cadence}</span>}
+        <li class="x-tier" id={offer.id}>
+          {Art && <Art class="x-tier-art" aria-hidden="true" />}
+          <ItemTag class="text-[length:var(--text-x-h5)] leading-[1.2]">{title}</ItemTag>
+          <p class="flex flex-wrap items-baseline gap-2.5">
+            <span class="text-[length:var(--text-x-h3)] leading-none font-[650] tracking-[-0.018em]">{price}</span>
+            {cadence && <span class="x-eyebrow">{cadence}</span>}
           </p>
-          <p class="tiers_summary">{summary}</p>
-          <ul class="tiers_points">
+          <p class="text-muted">{summary}</p>
+          <ul class="x-tier-points">
             {bullets.map((point) => <li>{point}</li>)}
           </ul>
-          <div class="tiers_action">
-            <Button element="link" href="/contact/#enquiry" emphasis={featured ? "primary" : "secondary"}>{ctaLabel}</Button>
+          <div class="mt-auto pt-5">
+            <Button href="/contact/#enquiry" variant={featured && primaryCta ? 'primary' : 'line'}>{ctaLabel}</Button>
           </div>
         </li>
       );
     })}
   </ul>
 </Section>
-
-<style is:global>
-  @layer components {
-    .tiers_head {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-    .tiers_heading,
-    .tiers_lede {
-      margin: 0;
-      max-width: 41.25rem;
-    }
-    .tiers_list {
-      width: 100%;
-      display: grid;
-      gap: var(--space-8) var(--site-gutter);
-      @media (width >= 64rem) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    .tiers_item {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      padding-top: var(--space-5);
-      border-top: var(--border-width) solid var(--border);
-    }
-    .tiers_art {
-      width: 100%;
-      max-width: 22rem;
-      height: auto;
-      margin-bottom: var(--space-3);
-      color: var(--text);
-      & .soft {
-        fill: color-mix(in srgb, currentColor 7%, transparent);
-      }
-      & .accent {
-        fill: var(--accent);
-      }
-      & .accent-line {
-        stroke: var(--accent);
-      }
-    }
-    .tiers_title {
-      margin: 0;
-    }
-    .tiers_price {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-    }
-    .tiers_cadence {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: lowercase;
-      color: var(--text-2);
-    }
-    .tiers_summary,
-    .tiers_points {
-      color: var(--text-2);
-    }
-    .tiers_points {
-      padding-left: 1.25em;
-      list-style: disc;
-      & li + li {
-        margin-top: var(--space-1);
-      }
-    }
-    .tiers_action {
-      margin-top: auto;
-      padding-top: var(--space-4);
-    }
-  }
-</style>

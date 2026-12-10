@@ -1,0 +1,61 @@
+---
+// Sticky translucent header: logo (light/dark artwork swapped by CSS; display:none keeps only one in the a11y tree),
+// nav from site.json, theme toggle, mobile <details> menu.
+import Icon from '@/components/Icon.astro';
+import { site } from '@/lib/site';
+import { ui } from '@/lib/ui';
+
+const path = Astro.url.pathname.replace(/\/+$/, '');
+const current = (href: string) => (path === href.replace(/\/+$/, '') ? 'page' : undefined);
+---
+
+<header class="x-header">
+  <div class="x-wrap x-header-bar">
+    <a href="/" class="x-logo">
+      <img src="/logo.png" alt={site.name} width="253" height="48" class="dark:hidden" />
+      <img src="/logo-dark.png" alt={site.name} width="253" height="48" class="hidden dark:block" />
+    </a>
+
+    {/* Desktop */}
+    <nav class="hidden flex-1 md:block" aria-label={ui.header.menuTitle}>
+      <ul class="flex items-center gap-7" role="list">
+        {site.nav.map((item) => (
+          <li class:list={[item.style === 'button' && 'ml-auto']}>
+            <a
+              href={item.href}
+              aria-current={current(item.href)}
+              class:list={item.style === 'button' ? ['btn', 'btn-x-line'] : ['x-nav-link', item.style === 'quiet' && 'x-nav-quiet']}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {/* Theme: DaisyUI theme-controller; the inline script in BaseLayout persists the choice */}
+    <label class="x-theme swap swap-rotate max-md:ml-auto">
+      <input type="checkbox" class="theme-controller" value="paradox-dark" autocomplete="off" aria-label="Toggle dark mode" />
+      <Icon name="far:moon" class="swap-off" />
+      <Icon name="far:sun" class="swap-on" />
+    </label>
+
+    {/* Mobile: a native disclosure, no JavaScript */}
+    <details class="x-mnav md:hidden">
+      <summary class="btn btn-x-line">
+        <span class="x-mnav-open">{ui.header.menuOpen}</span>
+        <span class="x-mnav-close">{ui.header.menuClose}</span>
+      </summary>
+      <div class="x-mnav-panel">
+        <nav aria-label={ui.header.menuTitle}>
+          <ul class="flex flex-col" role="list">
+            {site.nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={current(item.href)} class:list={['x-mnav-link', item.style === 'quiet' && 'x-nav-quiet']}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Fragment set:html="<!--email_off-->" /><a class="x-tap text-muted" href={`mailto:${site.email}`}>{site.email}</a><Fragment set:html="<!--/email_off-->" />
+      </div>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,19 @@
+---
+// Brand button link (DaisyUI btn). primary = mint fill + ink text; line = outline pill. size lg = the home hero pair.
+import Icon from '../Icon.astro';
+interface Props {
+  href: string;
+  variant?: 'primary' | 'line';
+  icon?: string;
+  size?: 'md' | 'lg';
+  class?: string;
+  target?: string;
+  rel?: string;
+}
+const { href, variant = 'primary', icon, size = 'md', class: cls, target, rel } = Astro.props;
+const v = { primary: 'btn-x', line: 'btn-x-line' }[variant];
+const big = size === 'lg' && (variant === 'primary' ? 'btn-x-hero' : 'btn-x-hero-line');
+---
+<a href={href} target={target} rel={rel} class:list={['btn', v, big, cls]}>
+  {icon && <Icon name={icon} />}<slot />
+</a>

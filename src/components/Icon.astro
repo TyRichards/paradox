@@ -1,0 +1,20 @@
+---
+// Inline Font Awesome 6 icon, resolved at build time. name: "truck-fast" | "far:snowflake" | "fab:google".
+import { getIcon } from '../lib/icons';
+
+interface Props { name: string; class?: string; fw?: boolean; label?: string; }
+const { name, class: cls = '', fw = false, label } = Astro.props;
+const icon = getIcon(name);
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${icon.width} ${icon.height}`}
+  class:list={['fa-ico', fw && 'fa-ico-fw', cls]}
+  data-icon={icon.name}
+  data-prefix={icon.prefix}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+  set:html={icon.body}
+/>

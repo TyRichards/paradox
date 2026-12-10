@@ -1,142 +1,50 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import Section from "@/components/wrapper/Section.astro";
-import Heading from "@/components/typography/Heading.astro";
-import Paragraph from "@/components/typography/Paragraph.astro";
+// Portfolio grid: cover image + title (+ link to the live site) + summary. Published entries only.
+import type { CollectionEntry } from 'astro:content';
+import Section from '@/components/mdx/Section.astro';
 
 interface Props {
   title: string;
   lede: string;
   empty: string;
-  items: CollectionEntry<"work">[];
+  items: CollectionEntry<'work'>[];
 }
 
 const { title, lede, empty, items } = Astro.props;
 ---
 
-<Section class="work_wrap" paddingBottom="large" gap="7">
-  <header class="work_head">
-    <Heading tag="h1" variant="h3">{title}</Heading>
-    <Paragraph class="color-faded" maxWidth={52}>{lede}</Paragraph>
+<Section>
+  <header class="x-head">
+    <h1 class="text-[length:var(--text-x-h3)] leading-[1.04]">{title}</h1>
+    <p class="x-lead">{lede}</p>
   </header>
 
   {items.length > 0 ? (
-    <ul class="work_grid" role="list">
+    <ul class="x-cols x-cols-3 mt-12 !gap-y-10" role="list">
       {items.map((entry) => {
         const { title: itemTitle, cover, coverAlt, summary, projectUrl } = entry.data;
         return (
-          <li class="work_item">
+          <li class="flex flex-col gap-3">
             {cover && (
-              <div class="work_frame">
-                <img
-                  src={cover}
-                  alt={coverAlt || itemTitle}
-                  loading="lazy"
-                  decoding="async"
-                  class="work_img"
-                />
+              <div class="x-frame">
+                <img src={cover} alt={coverAlt || itemTitle} loading="lazy" decoding="async" />
               </div>
             )}
-            <div class="work_caption">
-              <h2 class="work_title text-style-small">
+            <div class="flex flex-col gap-1.5">
+              <h2 class="text-[length:var(--text-x-small)] leading-snug tracking-normal normal-case">
                 {projectUrl ? (
-                  <a
-                    href={projectUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="work_link"
-                  >
-                    {itemTitle}
-                  </a>
+                  <a href={projectUrl} target="_blank" rel="noopener noreferrer" class="x-link">{itemTitle}</a>
                 ) : (
                   itemTitle
                 )}
               </h2>
-              {summary && <p class="work_summary">{summary}</p>}
+              {summary && <p class="text-[length:var(--text-x-small)] leading-snug text-muted">{summary}</p>}
             </div>
           </li>
         );
       })}
     </ul>
   ) : (
-    <Paragraph class="color-faded">{empty}</Paragraph>
+    <p class="mt-12 text-muted">{empty}</p>
   )}
 </Section>
-
-<style is:global>
-  @layer components {
-    .work_head {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      & > * {
-        margin: 0;
-      }
-    }
-
-    .work_grid {
-      width: 100%;
-      display: grid;
-      gap: var(--space-6) var(--site-gutter);
-      grid-template-columns: minmax(0, 1fr);
-      @media (width >= 48rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      @media (width >= 64rem) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .work_item {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-
-    .work_frame {
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      overflow: hidden;
-      border-radius: var(--radius-main);
-      border: var(--border-width) solid var(--border);
-      background-color: var(--background-2);
-    }
-
-    .work_img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .work_caption {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
-    }
-
-    .work_title {
-      margin: 0;
-      font-weight: var(--primary-medium);
-      color: var(--text);
-    }
-
-    .work_link {
-      text-decoration: underline;
-      text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
-      text-decoration-thickness: var(--border-width);
-      text-underline-offset: 0.2em;
-      transition: text-decoration-color var(--hover-duration) var(--hover-ease);
-      @media (hover: hover) {
-        &:hover {
-          text-decoration-color: currentcolor;
-        }
-      }
-    }
-
-    .work_summary {
-      font-size: 0.875rem;
-      line-height: var(--line-height-large);
-      color: var(--text-2);
-    }
-  }
-</style>

@@ -1,0 +1,32 @@
+---
+// Full-width band. Owns vertical rhythm + gutters. bg = surface variant (dark = ink band in both themes).
+interface Props {
+  bg?: 'light' | 'dark';
+  width?: 'narrow' | 'default' | 'full';
+  pad?: 'default' | 'tight' | 'none';
+  /** Extra classes on the section (e.g. a one-off padding tweak). */
+  art?: string;
+  id?: string;
+  class?: string;
+  /** Classes on the inner wrapper. */
+  inner?: string;
+}
+const { bg = 'light', width = 'default', pad = 'default', art, id, class: cls, inner } = Astro.props;
+---
+<section
+  id={id}
+  class:list={[
+    'x-section',
+    `bg-section-${bg}`,
+    pad === 'tight' && 'x-section-tight',
+    pad === 'none' && 'x-section-flush',
+    art,
+    cls,
+  ]}
+>
+  {width === 'full' ? <slot /> : (
+    <div class:list={['x-wrap', width === 'narrow' && 'x-wrap-narrow', inner]}>
+      <slot />
+    </div>
+  )}
+</section>

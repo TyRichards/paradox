@@ -1,0 +1,14 @@
+---
+// Ink band in both themes (fixed dark surface, not theme-dependent).
+import { site } from '@/lib/site';
+import { ui } from '@/lib/ui';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="x-footer text-[length:var(--text-x-small)]">
+  <div class="x-wrap flex flex-wrap items-baseline justify-between gap-x-7 gap-y-2.5 py-10">
+    <p>&copy; {year} {site.name}. {ui.footer.tagline}</p>
+    <Fragment set:html="<!--email_off-->" /><a href={`mailto:${site.email}`}>{site.email}</a><Fragment set:html="<!--/email_off-->" />
+  </div>
+</footer>

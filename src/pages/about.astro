@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Letter from '@/components/content/Letter.astro';
+import { mdxComponents } from '@/components/mdx';
 import { getPage } from '@/lib/content';
 
 const page = await getPage('about');
@@ -10,7 +11,7 @@ const { title, description, heading } = page.data;
 ---
 
 <BaseLayout title={title} description={description}>
-  <Letter heading={heading ?? title} portraitTop paddingTop="small">
-    <Content />
+  <Letter heading={heading ?? title} portraitTop>
+    <Content components={mdxComponents} />
   </Letter>
 </BaseLayout>

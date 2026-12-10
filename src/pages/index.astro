@@ -1,12 +1,13 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Section from '@/components/wrapper/Section.astro';
-import Heading from '@/components/typography/Heading.astro';
-import Paragraph from '@/components/typography/Paragraph.astro';
+import Section from '@/components/mdx/Section.astro';
+import Button from '@/components/mdx/Button.astro';
 import Tiers from '@/components/content/Tiers.astro';
 import Letter from '@/components/content/Letter.astro';
+import { mdxComponents } from '@/components/mdx';
 import { getPage } from '@/lib/content';
+import { ui } from '@/lib/ui';
 
 const home = await getPage('home');
 const { Content } = await render(home);
@@ -15,16 +16,20 @@ const { title, description, heading, lede } = home.data;
 
 <BaseLayout description={description}>
   {/* Hero */}
-  <Section paddingTop="medium" paddingBottom="small" gap="5">
-    <Heading tag="h1" maxWidth={18}>{heading ?? title}</Heading>
-    {lede && <Paragraph variant="large" class="color-faded" maxWidth={48}>{lede}</Paragraph>}
+  <Section class="pb-0">
+    <h1 class="max-w-[18ch]">{heading ?? title}</h1>
+    {lede && <p class="x-lead mt-6 max-w-[48ch]">{lede}</p>}
+    <div class="x-hero-cta">
+      <Button href="/pricing/" size="lg">{ui.hero.primary}</Button>
+      <Button href="/contact/" variant="line" size="lg">{ui.hero.secondary}</Button>
+    </div>
   </Section>
 
-  {/* Offers */}
-  <Tiers headingTag="h2" />
+  {/* Offers: the hero has the page's primary button, so these are outlines */}
+  <Tiers headingTag="h2" primaryCta={false} />
 
   {/* Personal letter */}
-  <Letter paddingTop="small">
-    <Content />
+  <Letter class="pt-0">
+    <Content components={mdxComponents} />
   </Letter>
 </BaseLayout>

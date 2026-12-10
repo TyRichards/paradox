@@ -1,9 +1,344 @@
-/* Cascade order, lowest priority first */
+/* The ONLY stylesheet (stack playbook §4): Tailwind import, DaisyUI themes, @theme tokens, x-* component classes.
+   Hex values live only in the two theme blocks and @theme. Look: minimalcompany.com (paper / ink, mint brand). */
+@import "tailwindcss";
+/* Class detection: skip the docs (the playbook's example markup would otherwise ship as CSS). */
+@source not "../../docs";
+@plugin "@tailwindcss/typography";
 
-@layer base, patterns, components, utilities;
+/* Two DaisyUI themes. Light is the default; dark is only a manual choice (header toggle), never the OS setting. */
+@plugin "daisyui" {
+  themes: paradox-light --default, paradox-dark;
+  logs: false;
+}
 
-/* Lumos for Astro styles, vendored unchanged (MIT, see ./lumos/LICENSE) */
-@import "./lumos/base.css" layer(base);
-@import "./paradox.css" layer(base);
-@import "./lumos/patterns.css" layer(patterns);
-@import "./lumos/utilities.css" layer(utilities);
+@plugin "daisyui/theme" {
+  name: "paradox-light";
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #eae9e3;        /* paper */
+  --color-base-200: #e0dfd9;        /* field surface */
+  --color-base-300: #fffff1;        /* raised panel (letter sheet) */
+  --color-base-content: #1e1d1c;    /* ink */
+  --color-primary: #72ebc7;         /* = --color-brand */
+  --color-primary-content: #1e1d1c;
+  --color-secondary: #1e1d1c;
+  --color-secondary-content: #eae9e3;
+  --color-accent: #72ebc7;
+  --color-accent-content: #1e1d1c;
+  --color-neutral: #1e1d1c;
+  --color-neutral-content: #eae9e3;
+  --color-info: #00b5ff;     --color-info-content: #1e1d1c;
+  --color-success: #00a96e;  --color-success-content: #1e1d1c;
+  --color-warning: #ffbe00;  --color-warning-content: #1e1d1c;
+  --color-error: #ff5861;    --color-error-content: #1e1d1c;
+
+  --radius-box: 1.5rem;
+  --radius-field: 0.75rem;
+  --radius-selector: 0.75rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  /* Theme-dependent roles used by the x-* classes */
+  --x-muted: #514e49;                     /* muted text on paper */
+  --x-line: rgb(30 29 28 / 0.14);         /* hairlines */
+  --x-field-line: rgb(30 29 28 / 0.5);    /* form field borders (>= 3:1) */
+  --x-outline: rgb(30 29 28 / 0.65);      /* outline pill border */
+  --x-header: rgb(234 233 227 / 0.88);    /* translucent sticky header */
+  --x-header-line: #1e1d1c;
+  --x-link-line: #1f7a5e;                 /* brand-dk: mint underline readable on paper (4.3:1) */
+}
+
+@plugin "daisyui/theme" {
+  name: "paradox-dark";
+  color-scheme: dark;
+
+  --color-base-100: #1e1d1c;        /* ink */
+  --color-base-200: #202020;
+  --color-base-300: #202020;
+  --color-base-content: #eae9e3;    /* paper */
+  --color-primary: #72ebc7;
+  --color-primary-content: #1e1d1c;
+  --color-secondary: #eae9e3;
+  --color-secondary-content: #1e1d1c;
+  --color-accent: #72ebc7;
+  --color-accent-content: #1e1d1c;
+  --color-neutral: #eae9e3;
+  --color-neutral-content: #1e1d1c;
+  --color-info: #00b5ff;     --color-info-content: #1e1d1c;
+  --color-success: #00a96e;  --color-success-content: #1e1d1c;
+  --color-warning: #ffbe00;  --color-warning-content: #1e1d1c;
+  --color-error: #ff5861;    --color-error-content: #1e1d1c;
+
+  --radius-box: 1.5rem;
+  --radius-field: 0.75rem;
+  --radius-selector: 0.75rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --x-muted: #c0beb7;
+  --x-line: rgb(234 233 227 / 0.14);
+  --x-field-line: rgb(234 233 227 / 0.5);
+  --x-outline: rgb(234 233 227 / 0.5);
+  --x-header: rgb(30 29 28 / 0.88);
+  --x-header-line: rgb(234 233 227 / 0.14);
+  --x-link-line: #72ebc7;
+}
+
+/* `dark:` follows the manual theme (attribute set by the toggle, or the DaisyUI theme-controller checkbox), not the OS. */
+@custom-variant dark (&:where([data-theme=paradox-dark], [data-theme=paradox-dark] *, :root:has(input.theme-controller[value=paradox-dark]:checked) *));
+
+@theme {
+  --font-sans: "Work Sans Variable", "Work Sans", system-ui, sans-serif;
+
+  /* fixed palette (same in both themes): the ink footer band and brand fills */
+  --color-ink: #1e1d1c;
+  --color-paper: #eae9e3;
+  --color-muted-ink: #c0beb7;
+  --color-line-ink: rgb(234 233 227 / 0.14);
+  --color-brand: #72ebc7;
+
+  /* layout */
+  --container-site: 77.5rem;   /* 1240px -> max-w-site */
+
+  /* type scale (minimalcompany.com) */
+  --text-x-h1: clamp(2.75rem, 6.1vw, 5.5rem);
+  --text-x-h2: clamp(2.5rem, 4.7vw, 4.25rem);
+  --text-x-h3: clamp(2rem, 3.4vw, 3rem);
+  --text-x-h4: clamp(1.5rem, 2.2vw, 2rem);
+  --text-x-h5: 1.375rem;
+  --text-x-h6: 1.125rem;
+  --text-x-lead: 1.125rem;
+  --text-x-small: 0.875rem;
+  --text-x-eyebrow: 0.8125rem;
+}
+
+/* theme-dependent roles as utilities (text-muted, border-line ...) */
+@theme inline {
+  --color-muted: var(--x-muted);
+  --color-line: var(--x-line);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    font-weight: 400;
+    color: var(--color-base-content);
+    background: var(--color-base-100);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Headings: weight 650 like minimalcompany.com, lowercase via CSS only (copy stays as written). */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 650;
+    letter-spacing: -0.018em;
+    line-height: 1;
+    text-wrap: balance;
+    text-transform: lowercase;
+    color: inherit;
+  }
+  h1 { font-size: var(--text-x-h1); }
+  h2 { font-size: var(--text-x-h2); }
+  h3 { font-size: var(--text-x-h3); line-height: 1.04; }
+  h4 { font-size: var(--text-x-h4); line-height: 1.15; }
+  h5 { font-size: var(--text-x-h5); line-height: 1.2; }
+  h6 { font-size: var(--text-x-h6); line-height: 1.25; }
+  @media (max-width: 767px) {
+    h1 { font-size: clamp(2.5rem, 10.8vw, 3.25rem); }
+    h2 { font-size: clamp(2.25rem, 9vw, 2.75rem); }
+    h3 { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  img { max-width: 100%; height: auto; }
+  strong, b { font-weight: 700; }
+}
+
+@layer components {
+  /* ---- layout ---- */
+  .x-wrap {
+    width: 100%;
+    max-width: calc(var(--container-site) + 2 * max(1.25rem, 4vw));
+    margin-inline: auto;
+    padding-inline: max(1.25rem, 4vw);
+  }
+  .x-wrap-narrow { max-width: calc(44rem + 2 * max(1.25rem, 4vw)); }
+  .x-section { position: relative; padding-block: clamp(5.5rem, 8.35vw, 7.5rem); isolation: isolate; }
+  .x-section-tight { padding-block: clamp(3.5rem, 5vw, 5rem); }
+  .x-section-flush { padding-block: 0; }
+  @media (max-width: 767px) {
+    .x-section { padding-block: 4.5rem; }
+    .x-section-tight { padding-block: 3rem; }
+    .x-section-flush { padding-block: 0; }
+  }
+  .bg-section-light { background-color: var(--color-base-100); }
+  .bg-section-dark  { background-color: var(--color-ink); color: var(--color-paper); }
+
+  .x-cols { display: grid; gap: 3rem clamp(1rem, 2.2vw, 2rem); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px)  { .x-cols-2, .x-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .x-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* ---- type helpers ---- */
+  .x-eyebrow { font-size: var(--text-x-eyebrow); font-weight: 700; letter-spacing: 0.12em; text-transform: lowercase; color: var(--x-muted); line-height: 1.3; }
+  .x-lead { font-size: var(--text-x-lead); line-height: 1.65; color: var(--x-muted); max-width: 41.25rem; }
+  .x-head { display: flex; flex-direction: column; gap: 1rem; }
+  .x-link { text-decoration: underline; text-decoration-color: var(--x-link-line); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .x-link:hover { text-decoration-thickness: 3px; }
+  .x-tap { display: inline-flex; align-items: center; min-height: 2.75rem; }   /* 44px tap target for text links */
+
+  /* ---- header (sticky, translucent, 1px rule) ---- */
+  .x-header {
+    position: sticky; top: 0; z-index: 50;
+    border-bottom: 1px solid var(--x-header-line);
+    /* Translucent fill on ::before: a backdrop-filter on the header itself would trap the fixed mobile panel. */
+    &::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background-color: var(--x-header);
+      backdrop-filter: blur(14px);
+    }
+  }
+  .x-header-bar { display: flex; align-items: center; gap: 1rem; min-height: 4.75rem; padding-block: 0.9375rem; }
+  @media (min-width: 768px) { .x-header-bar { gap: 2.5rem; padding-block: 0.875rem; } }
+  .x-logo { position: relative; z-index: 2; display: flex; align-items: center; min-height: 2.75rem; flex: none; border-radius: 0.5rem; }
+  .x-logo img { display: block; width: 253px; height: 48px; }
+  @media (max-width: 767px) { .x-logo img { width: min(253px, calc(100vw - 12.5rem)); height: auto; } }
+
+  .x-nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-x-eyebrow); font-weight: 700; letter-spacing: 0.06em; transition: color 0.2s; }
+  .x-nav-link:hover { color: var(--x-muted); }
+  .x-nav-link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.55em; }
+  .x-nav-quiet { font-size: 0.75rem; color: var(--x-muted); }
+  .x-nav-quiet:hover { color: var(--color-base-content); }
+
+  .x-theme {
+    position: relative; z-index: 2; flex: none; width: 2.75rem; height: 2.75rem;
+    border: 1px solid var(--x-outline); border-radius: 999px; color: var(--color-base-content);
+    transition: background-color 0.2s, color 0.2s;
+    &:hover { background-color: var(--color-base-content); color: var(--color-base-100); }
+    &:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 5px; }
+    & .fa-ico { width: 1.125rem; height: 1.125rem; }
+  }
+
+  /* mobile menu = native <details> (zero JS); full-screen panel under the bar */
+  .x-mnav > summary { list-style: none; cursor: pointer; position: relative; z-index: 2; }
+  .x-mnav > summary::-webkit-details-marker { display: none; }
+  .x-mnav-close, .x-mnav[open] .x-mnav-open { display: none; }
+  .x-mnav[open] .x-mnav-close { display: inline; }
+  .x-mnav-panel {
+    position: fixed; inset: 0; z-index: 1; overflow-y: auto;
+    padding: calc(4.75rem + 2.5rem) max(1.25rem, 4vw) 3rem;
+    background-color: var(--color-base-100);
+    display: flex; flex-direction: column; gap: 3rem;
+  }
+  .x-mnav-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-x-h3); font-weight: 650; line-height: 1.04; letter-spacing: -0.018em; text-transform: lowercase; }
+  .x-mnav-link.x-nav-quiet { font-size: var(--text-x-h5); }
+  .x-mnav-link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  @media (max-width: 767px) {
+    /* Open menu: lock scroll and keep Tab inside the panel by hiding what it covers (CSS only). */
+    html:has(.x-mnav[open]) { overflow: hidden; }
+    body:has(.x-mnav[open]) > :not(.x-header) { visibility: hidden; }
+  }
+
+  /* ---- footer: an ink band in both themes ---- */
+  .x-footer { background-color: var(--color-ink); color: var(--color-muted-ink); border-top: 1px solid var(--color-line-ink); color-scheme: dark; }
+  /* 44px tap target without changing the band's spacing (negative margin = the extra height) */
+  .x-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: calc((1lh - 2.75rem) / 2); color: var(--color-paper); text-decoration: underline; text-decoration-color: var(--color-brand); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .x-footer a:hover { text-decoration-thickness: 3px; }
+
+  /* ---- home hero CTA pair (minimalcompany.com .r-hero-cta) ---- */
+  .x-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+  @media (max-width: 767px) { .x-hero-cta { gap: 10px; } }
+
+  /* ---- tiers ---- */
+  .x-tier { display: flex; flex-direction: column; gap: 0.875rem; padding-top: 1.75rem; border-top: 1px solid var(--x-line); }
+  .x-tier-art { width: 100%; max-width: 22rem; height: auto; margin-bottom: 0.875rem; color: var(--color-base-content); }
+  .x-tier-art .soft { fill: color-mix(in srgb, currentColor 7%, transparent); }
+  .x-tier-art :is(.accent, .accent-line) { fill: var(--color-brand); stroke: currentColor; stroke-width: 2; }
+  .x-tier-points { padding-left: 1.25em; list-style: disc; color: var(--x-muted); }
+  .x-tier-points li + li { margin-top: 0.375rem; }
+
+  /* ---- letter (flat sheet) ---- */
+  .x-letter { width: min(100%, 42rem); margin-inline: auto; padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1.5rem, 5.5vw, 4rem); background-color: var(--color-base-300); border: 1px solid var(--x-line); border-radius: var(--radius-box); }
+  .x-portrait { width: clamp(9.5rem, 26vw, 13.5rem); aspect-ratio: 1; border-radius: 999px; object-fit: cover; border: 1px solid var(--x-line); }
+  .x-avatar { width: 3.25rem; height: 3.25rem; flex: none; border-radius: 999px; object-fit: cover; border: 1px solid var(--x-line); }
+
+  /* ---- work grid ---- */
+  .x-frame { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1rem; border: 1px solid var(--x-line); background-color: var(--color-base-200); }
+  .x-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---- contact form ---- */
+  .x-field { display: flex; flex-direction: column; gap: 0.625rem; width: 100%; }
+  .x-field-star { color: var(--x-muted); }
+  .x-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .x-step { display: flex; flex-direction: column; gap: 0.625rem; padding-top: 1.25rem; border-top: 1px solid var(--x-line); }
+  .x-mail { font-size: clamp(1.375rem, 3.6vw, 2.5rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.018em; overflow-wrap: anywhere; }
+
+  .fa-ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; flex: none; overflow: visible; }
+  .fa-ico-fw { width: 1.25em; }
+}
+
+@layer utilities {
+  /* DaisyUI form controls on paper: stronger borders, full width (playbook §4.8: overrides go in utilities). */
+  :where(.input, .select, .textarea) {
+    width: 100%;
+    --input-color: var(--x-field-line);
+    background-color: var(--color-base-200);
+    font-size: 1rem;
+  }
+  :where(.input, .select) { height: 3rem; }
+  :where(.input, .select, .textarea):is(:focus, :focus-within) { --input-color: var(--color-base-content); }
+  :where(.input, .textarea)::placeholder { color: var(--x-muted); opacity: 1; }
+
+  /* Pill controls (Minimal Company): DaisyUI .btn base inside :where() so utilities on the element still win. */
+  :where(.btn) {
+    --btn-shadow: none;
+    font-weight: 700;
+    font-size: var(--text-x-eyebrow);
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+    height: auto;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.375rem;
+    border-radius: 999px;
+    gap: 0.5rem;
+    line-height: 1.2;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  /* Variants only set DaisyUI's --btn-* properties. Hover inverts to the page's text color (crisp in both themes). */
+  .btn-x       { --btn-color: var(--color-primary); --btn-bg: var(--color-primary); --btn-fg: var(--color-primary-content); --btn-border: var(--color-primary); }
+  .btn-x-line  { --btn-color: transparent; --btn-bg: transparent; --btn-fg: var(--color-base-content); --btn-border: var(--x-outline); }
+  .btn-x:hover, .btn-x-line:hover, .btn-x-line[aria-current="page"] {
+    --btn-bg: var(--color-base-content); --btn-border: var(--color-base-content); --btn-fg: var(--color-base-100);
+  }
+  /* DaisyUI rings a .btn in its --btn-color (mint or transparent here): use the page text color instead. */
+  :where(.btn):focus-visible { outline: 2px solid var(--color-base-content); outline-offset: 5px; }
+  /* Hero pair: larger pills */
+  .btn-x-hero      { font-size: 1rem; padding: 19px 52px; }
+  .btn-x-hero-line { font-size: 0.875rem; padding: 19px 32px; }
+  @media (max-width: 767px) {
+    .x-hero-cta > .btn { flex: 1 1 100%; justify-content: center; padding: 20px 24px; font-size: 17px; }
+  }
+
+  /* Letter body: Markdown prose, re-pointed to the theme tokens */
+  .prose.x-prose {
+    --tw-prose-body: var(--color-base-content);
+    --tw-prose-headings: var(--color-base-content);
+    --tw-prose-links: var(--color-base-content);
+    --tw-prose-bold: var(--color-base-content);
+    max-width: none; font-size: 1rem; line-height: 1.6;
+  }
+  .x-prose :where(p) { margin-block: 1em; }
+  .x-prose :where(a) { font-weight: 400; text-decoration-color: var(--x-link-line); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .x-prose :where(a):hover { text-decoration-thickness: 3px; }
+  .x-prose > :first-child { margin-top: 0; }
+  .x-prose > :last-child { margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
