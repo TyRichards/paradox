@@ -2,6 +2,7 @@
 // Portfolio grid: cover image + title (+ link to the live site) + summary. Published entries only.
 import type { CollectionEntry } from 'astro:content';
 import Section from '@/components/mdx/Section.astro';
+import Icon from '@/components/Icon.astro';
 
 interface Props {
   title: string;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { title, lede, empty, items } = Astro.props;
+const hasCovers = items.some((entry) => Boolean(entry.data.cover));
 ---
 
 <Section>
@@ -23,11 +25,21 @@ const { title, lede, empty, items } = Astro.props;
     <ul class="x-cols x-cols-3 mt-12 !gap-y-10" role="list">
       {items.map((entry) => {
         const { title: itemTitle, cover, coverAlt, summary, projectUrl } = entry.data;
+        const alt = coverAlt || itemTitle;
         return (
           <li class="flex flex-col gap-3">
             {cover && (
               <div class="x-frame">
-                <img src={cover} alt={coverAlt || itemTitle} loading="lazy" decoding="async" />
+                <a
+                  href={cover}
+                  class="x-zoom"
+                  data-lightbox
+                  data-lightbox-alt={alt}
+                  data-lightbox-caption={itemTitle}
+                  data-lightbox-summary={summary ?? ''}
+                >
+                  <img src={cover} alt={alt} loading="lazy" decoding="async" />
+                </a>
               </div>
             )}
             <div class="flex flex-col gap-1.5">
@@ -46,5 +58,62 @@ const { title, lede, empty, items } = Astro.props;
     </ul>
   ) : (
     <p class="mt-12 text-muted">{empty}</p>
+  )}
+
+  {hasCovers && (
+    <>
+      <dialog class="x-lightbox" data-lightbox-dialog aria-labelledby="lightbox-caption">
+        <figure class="x-lightbox-body">
+          <div class="x-lightbox-head">
+            <figcaption class="flex flex-col gap-1">
+              <span id="lightbox-caption" class="font-semibold" data-lightbox-title />
+              <span class="text-[length:var(--text-x-small)] text-muted" data-lightbox-desc hidden />
+            </figcaption>
+            <button type="button" class="x-lightbox-close" data-lightbox-close aria-label="Close">
+              <Icon name="fas:xmark" />
+            </button>
+          </div>
+          <img class="x-lightbox-img" data-lightbox-img alt="" decoding="async" />
+        </figure>
+      </dialog>
+      <script is:inline>
+        (() => {
+          const dialog = document.querySelector("[data-lightbox-dialog]");
+          if (!(dialog instanceof HTMLDialogElement)) return;
+          const img = dialog.querySelector("[data-lightbox-img]");
+          const title = dialog.querySelector("[data-lightbox-title]");
+          const desc = dialog.querySelector("[data-lightbox-desc]");
+          const closeBtn = dialog.querySelector("[data-lightbox-close]");
+          let opener = null;
+
+          document.addEventListener("click", (event) => {
+            const trigger = event.target instanceof Element ? event.target.closest("[data-lightbox]") : null;
+            if (!(trigger instanceof HTMLAnchorElement)) return;
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            opener = trigger;
+            if (img instanceof HTMLImageElement) {
+              img.src = trigger.getAttribute("href") || "";
+              img.alt = trigger.dataset.lightboxAlt || "";
+            }
+            if (title) title.textContent = trigger.dataset.lightboxCaption || "";
+            if (desc instanceof HTMLElement) {
+              const summary = trigger.dataset.lightboxSummary || "";
+              desc.textContent = summary;
+              desc.hidden = !summary;
+            }
+            dialog.showModal();
+          });
+
+          closeBtn?.addEventListener("click", () => dialog.close());
+          dialog.addEventListener("click", (event) => {
+            if (event.target === dialog) dialog.close();
+          });
+          dialog.addEventListener("close", () => {
+            if (opener instanceof HTMLElement) opener.focus();
+          });
+        })();
+      </script>
+    </>
   )}
 </Section>

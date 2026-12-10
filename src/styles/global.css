@@ -110,6 +110,7 @@
   --text-x-h4: clamp(1.5rem, 2.2vw, 2rem);
   --text-x-h5: 1.375rem;
   --text-x-h6: 1.125rem;
+  --text-x-body: 1rem;
   --text-x-lead: 1.125rem;
   --text-x-small: 0.875rem;
   --text-x-eyebrow: 0.8125rem;
@@ -125,7 +126,7 @@
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
   body {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: var(--text-x-body);
     line-height: 1.55;
     font-weight: 400;
     color: var(--color-base-content);
@@ -208,11 +209,9 @@
   .x-logo img { display: block; width: 253px; height: 48px; }
   @media (max-width: 767px) { .x-logo img { width: min(253px, calc(100vw - 12.5rem)); height: auto; } }
 
-  .x-nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-x-eyebrow); font-weight: 700; letter-spacing: 0.06em; transition: color 0.2s; }
+  .x-nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-x-body); font-weight: 700; letter-spacing: 0.06em; transition: color 0.2s; }
   .x-nav-link:hover { color: var(--x-muted); }
   .x-nav-link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.55em; }
-  .x-nav-quiet { font-size: 0.75rem; color: var(--x-muted); }
-  .x-nav-quiet:hover { color: var(--color-base-content); }
 
   .x-theme {
     position: relative; z-index: 2; flex: none; width: 2.75rem; height: 2.75rem;
@@ -234,9 +233,8 @@
     background-color: var(--color-base-100);
     display: flex; flex-direction: column; gap: 3rem;
   }
-  .x-mnav-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-x-h3); font-weight: 650; line-height: 1.04; letter-spacing: -0.018em; text-transform: lowercase; }
-  .x-mnav-link.x-nav-quiet { font-size: var(--text-x-h5); }
-  .x-mnav-link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  .x-mnav-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-x-body); font-weight: 700; line-height: 1.2; letter-spacing: 0.06em; text-transform: lowercase; }
+  .x-mnav-link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
   @media (max-width: 767px) {
     /* Open menu: lock scroll and keep Tab inside the panel by hiding what it covers (CSS only). */
     html:has(.x-mnav[open]) { overflow: hidden; }
@@ -263,12 +261,49 @@
 
   /* ---- letter (flat sheet) ---- */
   .x-letter { width: min(100%, 42rem); margin-inline: auto; padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1.5rem, 5.5vw, 4rem); background-color: var(--color-base-300); border: 1px solid var(--x-line); border-radius: var(--radius-box); }
-  .x-portrait { width: clamp(9.5rem, 26vw, 13.5rem); aspect-ratio: 1; border-radius: 999px; object-fit: cover; border: 1px solid var(--x-line); }
+  .x-portrait { width: min(100%, 16rem); aspect-ratio: 1; border-radius: 999px; object-fit: cover; border: 1px solid var(--x-line); }
+  @media (min-width: 768px) { .x-portrait { width: 100%; max-width: 22rem; } }
   .x-avatar { width: 3.25rem; height: 3.25rem; flex: none; border-radius: 999px; object-fit: cover; border: 1px solid var(--x-line); }
 
-  /* ---- work grid ---- */
+  /* ---- work grid + native dialog lightbox ---- */
   .x-frame { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1rem; border: 1px solid var(--x-line); background-color: var(--color-base-200); }
   .x-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .x-zoom { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+  .x-zoom img { transition: transform 0.25s ease; }
+  .x-zoom:hover img, .x-zoom:focus-visible img { transform: scale(1.02); }
+  html:has(.x-lightbox[open]) { overflow: hidden; }
+  .x-lightbox {
+    margin: auto;
+    padding: 0;
+    max-width: min(92vw, 72rem);
+    max-height: 92svh;
+    border: 1px solid var(--x-line);
+    border-radius: 1.125rem;
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    overflow: auto;
+  }
+  .x-lightbox::backdrop { background-color: color-mix(in srgb, var(--color-ink) 82%, transparent); }
+  .x-lightbox-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; }
+  @media (min-width: 768px) { .x-lightbox-body { padding: 1.5rem; } }
+  .x-lightbox-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .x-lightbox-close {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--x-outline);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-base-content);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .x-lightbox-close:hover { background-color: var(--color-base-content); color: var(--color-base-100); }
+  .x-lightbox-close .fa-ico { width: 1.125rem; height: 1.125rem; }
+  .x-lightbox-img { display: block; max-width: 100%; max-height: 75svh; width: auto; height: auto; margin-inline: auto; object-fit: contain; border-radius: 0.75rem; }
 
   /* ---- contact form ---- */
   .x-field { display: flex; flex-direction: column; gap: 0.625rem; width: 100%; }
@@ -287,7 +322,7 @@
     width: 100%;
     --input-color: var(--x-field-line);
     background-color: var(--color-base-200);
-    font-size: 1rem;
+    font-size: var(--text-x-body);
   }
   :where(.input, .select) { height: 3rem; }
   :where(.input, .select, .textarea):is(:focus, :focus-within) { --input-color: var(--color-base-content); }
@@ -297,7 +332,7 @@
   :where(.btn) {
     --btn-shadow: none;
     font-weight: 700;
-    font-size: var(--text-x-eyebrow);
+    font-size: var(--text-x-body);
     letter-spacing: 0.06em;
     text-transform: lowercase;
     height: auto;
@@ -317,11 +352,11 @@
   }
   /* DaisyUI rings a .btn in its --btn-color (mint or transparent here): use the page text color instead. */
   :where(.btn):focus-visible { outline: 2px solid var(--color-base-content); outline-offset: 5px; }
-  /* Hero pair: larger pills */
-  .btn-x-hero      { font-size: 1rem; padding: 19px 52px; }
-  .btn-x-hero-line { font-size: 0.875rem; padding: 19px 32px; }
+  /* Hero pair: larger pills (padding only; font-size stays at body size) */
+  .btn-x-hero      { padding: 19px 52px; }
+  .btn-x-hero-line { padding: 19px 32px; }
   @media (max-width: 767px) {
-    .x-hero-cta > .btn { flex: 1 1 100%; justify-content: center; padding: 20px 24px; font-size: 17px; }
+    .x-hero-cta > .btn { flex: 1 1 100%; justify-content: center; padding: 20px 24px; }
   }
 
   /* Letter body: Markdown prose, re-pointed to the theme tokens */
@@ -330,7 +365,7 @@
     --tw-prose-headings: var(--color-base-content);
     --tw-prose-links: var(--color-base-content);
     --tw-prose-bold: var(--color-base-content);
-    max-width: none; font-size: 1rem; line-height: 1.6;
+    max-width: none; font-size: var(--text-x-body); line-height: 1.6;
   }
   .x-prose :where(p) { margin-block: 1em; }
   .x-prose :where(a) { font-weight: 400; text-decoration-color: var(--x-link-line); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }

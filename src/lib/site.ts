@@ -12,8 +12,8 @@ const siteSchema = z.object({
     z.object({
       label: z.string(),
       href: z.string(),
-      /** quiet: smaller and lighter; button: outlined pill. */
-      style: z.enum(['quiet', 'button']).optional(),
+      /** button: outlined pill. */
+      style: z.enum(['button']).optional(),
     }),
   ),
 });

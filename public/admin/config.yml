@@ -193,7 +193,6 @@ collections:
                 widget: select
                 required: false
                 options:
-                  - { label: Quiet (smaller and lighter), value: quiet }
                   - { label: Button (outlined), value: button }
       - name: ui
         label: Interface text

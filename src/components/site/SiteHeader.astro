@@ -24,7 +24,7 @@ const current = (href: string) => (path === href.replace(/\/+$/, '') ? 'page' : 
             <a
               href={item.href}
               aria-current={current(item.href)}
-              class:list={item.style === 'button' ? ['btn', 'btn-x-line'] : ['x-nav-link', item.style === 'quiet' && 'x-nav-quiet']}
+              class={item.style === 'button' ? 'btn btn-x-line' : 'x-nav-link'}
             >{item.label}</a>
           </li>
         ))}
@@ -49,7 +49,7 @@ const current = (href: string) => (path === href.replace(/\/+$/, '') ? 'page' : 
           <ul class="flex flex-col" role="list">
             {site.nav.map((item) => (
               <li>
-                <a href={item.href} aria-current={current(item.href)} class:list={['x-mnav-link', item.style === 'quiet' && 'x-nav-quiet']}>{item.label}</a>
+                <a href={item.href} aria-current={current(item.href)} class="x-mnav-link">{item.label}</a>
               </li>
             ))}
           </ul>

@@ -5,9 +5,9 @@
   "owner": "Ty Richards",
   "email": "ty@paradoxcreative.com",
   "nav": [
-    { "label": "Pricing", "href": "/pricing/" },
     { "label": "About", "href": "/about/" },
-    { "label": "Work", "href": "/work/", "style": "quiet" },
+    { "label": "Pricing", "href": "/pricing/" },
+    { "label": "Work", "href": "/work/" },
     { "label": "Contact", "href": "/contact/", "style": "button" }
   ]
 }

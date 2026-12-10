@@ -17,9 +17,21 @@ const { heading, portraitTop = false, class: cls } = Astro.props;
 
 <Section class:list={['overflow-x-clip', cls]}>
   {portraitTop && (
-    <div class="mx-auto mb-14 flex max-w-[40rem] flex-col items-center gap-7 text-center">
-      <img src="/images/ty-richards.png" alt={ui.letter.name} width="600" height="600" class="x-portrait" />
-      {heading && <h1 class="text-[length:var(--text-x-h3)] leading-[1.04]">{heading}</h1>}
+    <div class="mb-14 grid grid-cols-1 gap-8 md:mb-16 md:grid-cols-3 md:items-center md:gap-12">
+      <div>
+        <img
+          src="/images/ty-richards.png"
+          alt={ui.letter.name}
+          width="600"
+          height="600"
+          loading="eager"
+          decoding="async"
+          class="x-portrait"
+        />
+      </div>
+      {heading && (
+        <h1 class="text-[length:var(--text-x-h2)] leading-[1.04] md:col-span-2">{heading}</h1>
+      )}
     </div>
   )}
 

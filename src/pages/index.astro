@@ -17,11 +17,26 @@ const { title, description, heading, lede } = home.data;
 <BaseLayout description={description}>
   {/* Hero */}
   <Section class="pb-0">
-    <h1 class="max-w-[18ch]">{heading ?? title}</h1>
-    {lede && <p class="x-lead mt-6 max-w-[48ch]">{lede}</p>}
-    <div class="x-hero-cta">
-      <Button href="/pricing/" size="lg">{ui.hero.primary}</Button>
-      <Button href="/contact/" variant="line" size="lg">{ui.hero.secondary}</Button>
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-center md:gap-12">
+      <div>
+        <img
+          src="/images/ty-richards.png"
+          alt={ui.letter.name}
+          width="600"
+          height="600"
+          loading="eager"
+          decoding="async"
+          class="x-portrait"
+        />
+      </div>
+      <div class="md:col-span-2">
+        <h1 class="max-w-[18ch]">{heading ?? title}</h1>
+        {lede && <p class="x-lead mt-6 max-w-[48ch]">{lede}</p>}
+        <div class="x-hero-cta">
+          <Button href="/pricing/" size="lg">{ui.hero.primary}</Button>
+          <Button href="/contact/" variant="line" size="lg">{ui.hero.secondary}</Button>
+        </div>
+      </div>
     </div>
   </Section>
 
