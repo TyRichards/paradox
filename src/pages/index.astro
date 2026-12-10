@@ -40,11 +40,11 @@ const { title, description, heading, lede } = home.data;
     </div>
   </Section>
 
-  {/* Offers: the hero has the page's primary button, so these are outlines */}
-  <Tiers headingTag="h2" primaryCta={false} />
-
   {/* Personal letter */}
-  <Letter class="pt-0">
+  <Letter class="pb-0">
     <Content components={mdxComponents} />
   </Letter>
+
+  {/* Offers: the hero has the page's primary button, so these are outlines */}
+  <Tiers headingTag="h2" primaryCta={false} />
 </BaseLayout>

@@ -35,12 +35,12 @@ const offers = await getOffers();
     <Heading class="text-[length:var(--text-x-h2)]">{ui.tiers.heading}</Heading>
     {ui.tiers.lede && <p class="x-lead">{ui.tiers.lede}</p>}
   </div>
-  <ul class="mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-3" role="list">
+  <ul class="mt-12 grid items-stretch gap-6 lg:grid-cols-3 lg:gap-7" role="list">
     {offers.map((offer) => {
       const Art = art[offer.id as keyof typeof art];
       const { title, price, cadence, summary, bullets, ctaLabel, featured } = offer.data;
       return (
-        <li class="x-tier" id={offer.id}>
+        <li class:list={['x-tier', featured && 'x-tier-featured']} id={offer.id}>
           {Art && <Art class="x-tier-art" aria-hidden="true" />}
           <ItemTag class="text-[length:var(--text-x-h5)] leading-[1.2]">{title}</ItemTag>
           <p class="flex flex-wrap items-baseline gap-2.5">
