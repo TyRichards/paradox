@@ -4,7 +4,7 @@
 
 Source: https://github.com/lumosframework/lumos-for-astro (commit 43e4d5290fd7fa5165e2118689e680971624f0cb)
 
-Used in: `src/styles/lumos/`, `src/components/{Button.astro,wrapper,typography,form,media,global/NavLink.astro,global/SkipLink.astro}`, `src/utils/`, `src/assets/icons/`. Copied unchanged. Paradox overrides live in separate files (`src/styles/paradox.css`, `src/components/content/`, `src/components/global/{Nav,Footer}.astro`).
+Used in: `src/styles/lumos/`, `src/components/{Button.astro,wrapper,typography,form,media,global/NavLink.astro,global/SkipLink.astro}`, `src/utils/`, `src/assets/icons/`. Copied unchanged, except `Button.astro`, whose base style is a Paradox pill (radius, padding, type). Paradox overrides live in separate files (`src/styles/paradox.css`, `src/components/content/`, `src/components/global/{Nav,Footer}.astro`).
 
 ```
 MIT License
@@ -29,3 +29,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Work Sans
+
+Source: https://github.com/weiweihuanghuang/Work-Sans, via [Fontsource](https://fontsource.org/fonts/work-sans) (`@fontsource-variable/work-sans` 5.3.1).
+
+Used in: `public/fonts/work-sans-*-wght-normal.woff2` (variable, latin and latin-ext). Licensed under the SIL Open Font License 1.1; the full license is in `public/fonts/OFL.txt`.

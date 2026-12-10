@@ -18,13 +18,53 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Light by default. A saved choice from the header toggle is applied before paint; the same
+      // listener flips html[data-theme] and stores it. This is the only client-side script.
+      (() => {
+        const root = document.documentElement;
+        try {
+          if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark";
+        } catch {}
+        const sync = () =>
+          document.querySelectorAll("[data-theme-toggle]").forEach((button) =>
+            button.setAttribute("aria-pressed", String(root.dataset.theme === "dark")),
+          );
+        document.addEventListener("DOMContentLoaded", sync);
+        document.addEventListener("click", (event) => {
+          if (!(event.target instanceof Element) || !event.target.closest("[data-theme-toggle]")) return;
+          root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+          try {
+            localStorage.setItem("theme", root.dataset.theme);
+          } catch {}
+          sync();
+        });
+      })();
+    </script>
+    <link rel="preload" href="/fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline>
+      /* Work Sans (SIL OFL 1.1, public/fonts/OFL.txt), self-hosted variable font. */
+      @font-face {
+        font-family: "Work Sans";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url(/fonts/work-sans-latin-ext-wght-normal.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Work Sans";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url(/fonts/work-sans-latin-wght-normal.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="52x52" href="/favicon.png" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
