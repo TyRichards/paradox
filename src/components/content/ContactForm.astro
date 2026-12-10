@@ -192,6 +192,9 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
 
       & .field-control {
         border-color: color-mix(in srgb, var(--text) 50%, transparent);
+        &:focus-visible {
+          border-color: var(--text);
+        }
       }
     }
 

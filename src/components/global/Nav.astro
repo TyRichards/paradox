@@ -280,11 +280,11 @@ import { ui } from "@/lib/ui";
     .nav_panel-email {
       color: var(--text-2);
     }
-    html:has(.nav_menu[open]) {
-      overflow: hidden;
-    }
-    /* Keep Tab inside the open panel: what it covers is hidden (CSS only). */
+    /* Open menu: lock scroll and keep Tab inside the panel by hiding what it covers (CSS only). */
     @media (width < 48rem) {
+      html:has(.nav_menu[open]) {
+        overflow: hidden;
+      }
       body:has(.nav_menu[open]) > :not(.nav_wrap) {
         visibility: hidden;
       }
