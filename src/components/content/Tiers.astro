@@ -50,7 +50,7 @@ const ItemTag = itemTag;
             {bullets.map((point) => <li>{point}</li>)}
           </ul>
           <div class="tiers_action">
-            <Button element="link" href="/contact/#enquiry" variant={featured ? "main" : "link"}>{ctaLabel}</Button>
+            <Button element="link" href="/contact/#enquiry" emphasis={featured ? "primary" : "secondary"}>{ctaLabel}</Button>
           </div>
         </li>
       );
@@ -68,12 +68,13 @@ const ItemTag = itemTag;
     .tiers_heading,
     .tiers_lede {
       margin: 0;
+      max-width: 41.25rem;
     }
     .tiers_list {
       width: 100%;
       display: grid;
       gap: var(--space-8) var(--site-gutter);
-      @media (width >= 56rem) {
+      @media (width >= 64rem) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
@@ -91,7 +92,7 @@ const ItemTag = itemTag;
       margin-bottom: var(--space-3);
       color: var(--text);
       & .soft {
-        fill: var(--accent-soft);
+        fill: color-mix(in srgb, currentColor 7%, transparent);
       }
       & .accent {
         fill: var(--accent);
@@ -109,10 +110,13 @@ const ItemTag = itemTag;
       flex-wrap: wrap;
       gap: var(--space-2);
     }
-    .tiers_amount {
-      font-weight: var(--primary-medium);
+    .tiers_cadence {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: lowercase;
+      color: var(--text-2);
     }
-    .tiers_cadence,
     .tiers_summary,
     .tiers_points {
       color: var(--text-2);

@@ -94,75 +94,27 @@ const { heading, portraitTop = false, paddingTop = "medium" } = Astro.props;
     }
 
     .letter_stack {
-      --_paper: var(--paper, #ffffff);
-      --_shadow-top: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 32px rgb(0 0 0 / 0.07);
-      --_shadow-back: 0 1px 2px rgb(0 0 0 / 0.04), 0 6px 20px rgb(0 0 0 / 0.05);
-      position: relative;
       width: min(100%, 42rem);
       margin-inline: auto;
-
-      @media (prefers-color-scheme: dark) {
-        --_paper: #111111;
-        --_shadow-top: 0 12px 32px rgb(0 0 0 / 0.55);
-        --_shadow-back: 0 6px 20px rgb(0 0 0 / 0.4);
-      }
-
-      &::before,
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-color: var(--_paper);
-        border: var(--border-width) solid var(--border);
-        border-radius: var(--radius-small);
-        box-shadow: var(--_shadow-back);
-        pointer-events: none;
-      }
-
-      &::before {
-        width: 99.1%;
-        transform: rotate(-1.35deg) translate(0.2%, 0.1%);
-      }
-
-      &::after {
-        width: 99.3%;
-        height: 98%;
-        transform: rotate(0.45deg) translate(0.3%, 1.2%);
-      }
-
-      @media (width >= 48rem) {
-        &::before {
-          transform: rotate(-2.2deg) translate(0.2%, 0.1%);
-        }
-        &::after {
-          transform: rotate(0.7deg) translate(0.3%, 1.4%);
-        }
-      }
     }
 
+    /* A flat sheet: no shadows or tilt, just a lighter panel on the page. */
     .letter_sheet {
-      position: relative;
-      z-index: 1;
-      background-color: var(--_paper);
+      background-color: var(--panel);
       border: var(--border-width) solid var(--border);
-      border-radius: var(--radius-small);
-      box-shadow: var(--_shadow-top);
+      border-radius: var(--radius-panel);
       padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1.5rem, 5.5vw, 4rem);
-      transform: rotate(-0.35deg);
-
-      @media (width >= 48rem) {
-        transform: rotate(-0.6deg);
-      }
     }
 
     .letter_body {
       max-width: none;
+      margin-top: 0;
 
       & a {
         text-decoration: underline;
         text-underline-offset: 0.2em;
         text-decoration-thickness: var(--border-width);
-        text-decoration-color: var(--border);
+        text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
         transition: text-decoration-color var(--hover-duration) var(--hover-ease);
         @media (hover: hover) {
           &:hover {
@@ -212,8 +164,10 @@ const { heading, portraitTop = false, paddingTop = "medium" } = Astro.props;
       }
 
       & dd {
-        font-size: var(--text-small);
-        font-style: italic;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: lowercase;
         color: var(--text-2);
         line-height: var(--line-height-large);
       }

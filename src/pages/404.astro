@@ -10,10 +10,10 @@ import { ui } from '@/lib/ui';
 
 <BaseLayout title={ui.notFound.title} noindex>
   {/* Not found */}
-  <Section paddingTop="large" paddingBottom="large">
+  <Section paddingBottom="large" gap="5">
       <Heading tag="h1">{ui.notFound.title}</Heading>
       <Paragraph variant="large" class="color-faded">{ui.notFound.lede}</Paragraph>
-      <ButtonWrapper marginTop="8">
+      <ButtonWrapper marginTop="6">
         <Button element="link" href="/">{ui.notFound.backLabel}</Button>
       </ButtonWrapper>
   </Section>

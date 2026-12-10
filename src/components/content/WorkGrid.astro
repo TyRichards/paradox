@@ -14,7 +14,7 @@ interface Props {
 const { title, lede, empty, items } = Astro.props;
 ---
 
-<Section class="work_wrap" paddingTop="small" paddingBottom="large" gap="7">
+<Section class="work_wrap" paddingBottom="large" gap="7">
   <header class="work_head">
     <Heading tag="h1" variant="h3">{title}</Heading>
     <Paragraph class="color-faded" maxWidth={52}>{lede}</Paragraph>
@@ -79,10 +79,10 @@ const { title, lede, empty, items } = Astro.props;
       display: grid;
       gap: var(--space-6) var(--site-gutter);
       grid-template-columns: minmax(0, 1fr);
-      @media (width >= 36rem) {
+      @media (width >= 48rem) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      @media (width >= 60rem) {
+      @media (width >= 64rem) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
@@ -97,7 +97,7 @@ const { title, lede, empty, items } = Astro.props;
       aspect-ratio: 4 / 3;
       width: 100%;
       overflow: hidden;
-      border-radius: var(--radius-small);
+      border-radius: var(--radius-main);
       border: var(--border-width) solid var(--border);
       background-color: var(--background-2);
     }
@@ -111,7 +111,7 @@ const { title, lede, empty, items } = Astro.props;
     .work_caption {
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: var(--space-1);
     }
 
     .work_title {
@@ -122,7 +122,7 @@ const { title, lede, empty, items } = Astro.props;
 
     .work_link {
       text-decoration: underline;
-      text-decoration-color: var(--border);
+      text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
       text-decoration-thickness: var(--border-width);
       text-underline-offset: 0.2em;
       transition: text-decoration-color var(--hover-duration) var(--hover-ease);

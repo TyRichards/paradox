@@ -39,7 +39,7 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
 ---
 
 <Fragment set:html="<!--email_off-->" />
-<Section class="contact_wrap" paddingTop="small" paddingBottom="large">
+<Section class="contact_wrap" paddingBottom="large">
   <div class="contact_inner">
     <header class="contact_head">
       <Heading tag="h1" maxWidth={18}>{heading}</Heading>
@@ -191,7 +191,7 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
       scroll-margin-top: var(--space-6);
 
       & .field-control {
-        border-color: var(--border);
+        border-color: color-mix(in srgb, var(--text) 50%, transparent);
       }
     }
 
@@ -224,7 +224,12 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
       padding-top: var(--space-3);
     }
 
-    .contact_alt {
+    .contact_alt,
+    .contact_step-index {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: lowercase;
       color: var(--text-2);
     }
 
@@ -235,7 +240,7 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
       letter-spacing: var(--letter-spacing-tight);
       overflow-wrap: anywhere;
       text-decoration: underline;
-      text-decoration-color: var(--border);
+      text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
       text-decoration-thickness: var(--border-width);
       text-underline-offset: 0.18em;
       transition: text-decoration-color var(--hover-duration) var(--hover-ease);
@@ -271,9 +276,7 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
     }
 
     .contact_step-index {
-      font-size: var(--text-small);
       font-variant-numeric: tabular-nums;
-      color: var(--text-2);
     }
 
     .contact_step-title {

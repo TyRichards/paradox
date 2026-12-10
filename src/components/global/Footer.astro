@@ -12,23 +12,29 @@ const year = new Date().getFullYear();
 
 <style is:global>
   @layer components {
+    /* An ink chapter in both themes, like the reference's dark sections. */
     .footer_wrap {
-      width: var(--site-width);
-      max-width: var(--max-width-main);
-      margin-inline: auto;
-      padding-block: var(--space-6);
-      border-top: var(--border-width) solid var(--border);
+      color-scheme: dark;
+      padding: var(--space-7) max(var(--site-margin), (100% - var(--max-width-main)) / 2);
+      background-color: var(--ink);
+      color: var(--ink-muted);
+      border-top: var(--border-width) solid var(--ink-line);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: baseline;
       gap: var(--space-2) var(--space-5);
-      color: var(--text-2);
     }
     .footer_link {
-      transition: color var(--hover-duration) var(--hover-ease);
+      color: var(--paper);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+      text-decoration-thickness: var(--border-width);
+      text-underline-offset: 0.25em;
+      transition: text-decoration-color var(--hover-duration) var(--hover-ease);
       @media (hover: hover) {
         &:hover {
-          color: var(--text);
+          text-decoration-color: var(--accent);
         }
       }
     }
